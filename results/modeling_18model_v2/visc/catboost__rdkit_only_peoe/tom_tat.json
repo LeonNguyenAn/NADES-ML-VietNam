@@ -1,0 +1,2666 @@
+{
+  "chi_so": {
+    "r2_thuc_dung": 0.8199096366225082,
+    "r2_thuc_dung_trung_vi": 0.839944852882096,
+    "r2_thuc_dung_trong_so_n_test": 0.8317061874378148,
+    "n_phep_chia_thuc_dung": 11,
+    "r2_nho_nhat": 0.7026722418573296,
+    "n_phep_chia_tong_quat": 17,
+    "phep_chia_bi_loai_hoac_chua_chay": [
+      "giu_ca_hai_5"
+    ],
+    "nhanh": "visc",
+    "cau_hinh": {
+      "thuat_toan": "catboost",
+      "nen": "rdkit_only",
+      "peoe": true
+    },
+    "van_tay": {
+      "phien_ban_ma": "v2.47_2026-09-29",
+      "bam_ma": {
+        "chia_du_lieu.py": "5dc018d5740b2145",
+        "dac_trung.py": "ccc6bb858d3f7752",
+        "huan_luyen.py": "5176cfac357b662b",
+        "engine.py": "c654ded80219ab18",
+        "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+        "ho_duong.py": "196713c59e8d1b54"
+      },
+      "bam_khai_bao_chung": "95355c123317eb0b",
+      "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+      "bam_du_lieu": "ff70e9a83d5e3d52",
+      "khai_bao_nhanh": {
+        "il_du_lieu_phu": true,
+        "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "cot_muc_tieu": "target_value",
+        "bien_doi": "log10",
+        "cot_smiles": [
+          "component1_smiles",
+          "component2_smiles",
+          "component3_smiles"
+        ],
+        "doi_ten_cot": {},
+        "cot_phai_bien_thien": [
+          "x1",
+          "temperature_k"
+        ],
+        "cot_vai_tro": [
+          "id_vai_tro_1",
+          "id_vai_tro_2",
+          "id_vai_tro_3"
+        ],
+        "hon_hop_nang_cao": true,
+        "them_ap_suat": false,
+        "them_x3": true,
+        "them_tm_hm": false,
+        "co_ba_cau_tu": false
+      },
+      "cau_hinh": {
+        "thuat_toan": "catboost",
+        "nen": "rdkit_only",
+        "peoe": true
+      },
+      "sieu_tham_so": {
+        "loss_function": "RMSE",
+        "eval_metric": "RMSE",
+        "iterations": 12000,
+        "learning_rate": 0.05,
+        "depth": 6,
+        "l2_leaf_reg": 30.0,
+        "early_stopping_rounds": 50,
+        "allow_writing_files": false,
+        "random_strength": 2.0,
+        "subsample": 0.8
+      },
+      "n_bit": 2048,
+      "ban_kinh": 2,
+      "ty_le_theo_doi": 0.15,
+      "hat_giong": [
+        42,
+        123,
+        999,
+        7,
+        2024
+      ],
+      "n_dong": 18638,
+      "so_chieu": 1069,
+      "thu_vien": {
+        "rdkit": "2024.03.5",
+        "xgboost": "2.1.4",
+        "catboost": "1.2.10",
+        "sklearn": "1.3.2",
+        "numpy": "1.24.4",
+        "pandas": "2.0.3"
+      }
+    },
+    "n_phep_chia_tren_dia": 27,
+    "n_phep_chia_khai_bao": 27
+  },
+  "theo_phep_chia": {
+    "giu_ca_hai_10": {
+      "phep_chia": "giu_ca_hai_10",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 3,
+      "hat_giong_bi_loai": [
+        {
+          "seed": 123,
+          "n_test": 0,
+          "n_he_test": 0
+        },
+        {
+          "seed": 7,
+          "n_test": 4,
+          "n_he_test": 2
+        }
+      ],
+      "r2_trung_binh": 0.7438471857144201,
+      "r2_do_lech_chuan": 0.014227781630470346,
+      "r2_tung_hat_giong": [
+        0.7239,
+        0.7562,
+        0.7515
+      ],
+      "n_test_trung_binh": 780.6666666666666,
+      "n_dong_cau_noi_trung_binh": 6087.666666666667,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_ca_hai_15": {
+      "phep_chia": "giu_ca_hai_15",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.7948017286974804,
+      "r2_do_lech_chuan": 0.04850770086352888,
+      "r2_tung_hat_giong": [
+        0.7847,
+        0.8122,
+        0.8137,
+        0.8547,
+        0.7087
+      ],
+      "n_test_trung_binh": 183.2,
+      "n_dong_cau_noi_trung_binh": 4211.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_ca_hai_20": {
+      "phep_chia": "giu_ca_hai_20",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.7050125265164751,
+      "r2_do_lech_chuan": 0.11094253828616685,
+      "r2_tung_hat_giong": [
+        0.8659,
+        0.6074,
+        0.8037,
+        0.6643,
+        0.5837
+      ],
+      "n_test_trung_binh": 816.2,
+      "n_dong_cau_noi_trung_binh": 5886.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_ca_hai_5": {
+      "phep_chia": "giu_ca_hai_5",
+      "trang_thai": "khong_on_dinh",
+      "chi_tham_khao": true,
+      "ly_do": "chỉ 1 hạt giống có tập kiểm tra từ 30 dòng",
+      "hat_giong_bi_loai": [
+        {
+          "seed": 42,
+          "n_test": 26,
+          "n_he_test": 3
+        },
+        {
+          "seed": 123,
+          "n_test": 0,
+          "n_he_test": 0
+        },
+        {
+          "seed": 7,
+          "n_test": 7,
+          "n_he_test": 1
+        },
+        {
+          "seed": 2024,
+          "n_test": 2,
+          "n_he_test": 1
+        }
+      ],
+      "n_hat_giong_tham_khao": 1,
+      "r2_tham_khao_tung_hat_giong": [
+        0.7835
+      ],
+      "r2_tham_khao_trung_binh": 0.7834934807411844,
+      "n_test_tham_khao": [
+        245
+      ],
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_hba_10": {
+      "phep_chia": "giu_hba_10",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8436622998138441,
+      "r2_do_lech_chuan": 0.05324525918343965,
+      "r2_tung_hat_giong": [
+        0.8571,
+        0.7396,
+        0.8734,
+        0.8887,
+        0.8596
+      ],
+      "n_test_trung_binh": 2814.0,
+      "n_dong_cau_noi_trung_binh": 467.8,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_hba_15": {
+      "phep_chia": "giu_hba_15",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.839944852882096,
+      "r2_do_lech_chuan": 0.046240541094821126,
+      "r2_tung_hat_giong": [
+        0.8463,
+        0.8645,
+        0.8718,
+        0.868,
+        0.7491
+      ],
+      "n_test_trung_binh": 857.6,
+      "n_dong_cau_noi_trung_binh": 1059.6,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_hba_20": {
+      "phep_chia": "giu_hba_20",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.809313267237286,
+      "r2_do_lech_chuan": 0.04961133181228068,
+      "r2_tung_hat_giong": [
+        0.8274,
+        0.7472,
+        0.8772,
+        0.8376,
+        0.7572
+      ],
+      "n_test_trung_binh": 3122.4,
+      "n_dong_cau_noi_trung_binh": 867.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_hba_5": {
+      "phep_chia": "giu_hba_5",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8044948407254754,
+      "r2_do_lech_chuan": 0.05449329088800044,
+      "r2_tung_hat_giong": [
+        0.7929,
+        0.7026,
+        0.8414,
+        0.8382,
+        0.8473
+      ],
+      "n_test_trung_binh": 1544.2,
+      "n_dong_cau_noi_trung_binh": 602.6,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_hbd_10": {
+      "phep_chia": "giu_hbd_10",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8523262314344355,
+      "r2_do_lech_chuan": 0.042530958370573066,
+      "r2_tung_hat_giong": [
+        0.9138,
+        0.8559,
+        0.8709,
+        0.8371,
+        0.7839
+      ],
+      "n_test_trung_binh": 1309.6,
+      "n_dong_cau_noi_trung_binh": 163.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_hbd_15": {
+      "phep_chia": "giu_hbd_15",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8947173621471419,
+      "r2_do_lech_chuan": 0.003776484150698118,
+      "r2_tung_hat_giong": [
+        0.8975,
+        0.898,
+        0.8892,
+        0.8911,
+        0.8977
+      ],
+      "n_test_trung_binh": 2025.6,
+      "n_dong_cau_noi_trung_binh": 746.2,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_hbd_20": {
+      "phep_chia": "giu_hbd_20",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8592392519036492,
+      "r2_do_lech_chuan": 0.01754517376078324,
+      "r2_tung_hat_giong": [
+        0.8455,
+        0.8727,
+        0.8718,
+        0.8314,
+        0.8747
+      ],
+      "n_test_trung_binh": 2646.0,
+      "n_dong_cau_noi_trung_binh": 1069.4,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_hbd_5": {
+      "phep_chia": "giu_hbd_5",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.871646455775287,
+      "r2_do_lech_chuan": 0.07225356583904344,
+      "r2_tung_hat_giong": [
+        0.7612,
+        0.8205,
+        0.8858,
+        0.9557,
+        0.935
+      ],
+      "n_test_trung_binh": 563.2,
+      "n_dong_cau_noi_trung_binh": 53.4,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_mot_trong_hai_10": {
+      "phep_chia": "giu_mot_trong_hai_10",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8568729553191728,
+      "r2_do_lech_chuan": 0.044712527868938534,
+      "r2_tung_hat_giong": [
+        0.8118,
+        0.9039,
+        0.8028,
+        0.9101,
+        0.8557
+      ],
+      "n_test_trung_binh": 3792.8,
+      "n_dong_cau_noi_trung_binh": 778.4,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_mot_trong_hai_15": {
+      "phep_chia": "giu_mot_trong_hai_15",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8009963751012755,
+      "r2_do_lech_chuan": 0.05966306706381385,
+      "r2_tung_hat_giong": [
+        0.8251,
+        0.8258,
+        0.8139,
+        0.8553,
+        0.6849
+      ],
+      "n_test_trung_binh": 2845.2,
+      "n_dong_cau_noi_trung_binh": 1549.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_mot_trong_hai_20": {
+      "phep_chia": "giu_mot_trong_hai_20",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8116399883479637,
+      "r2_do_lech_chuan": 0.046183077878740486,
+      "r2_tung_hat_giong": [
+        0.8238,
+        0.777,
+        0.8409,
+        0.7433,
+        0.8732
+      ],
+      "n_test_trung_binh": 5190.4,
+      "n_dong_cau_noi_trung_binh": 1511.8,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "giu_mot_trong_hai_5": {
+      "phep_chia": "giu_mot_trong_hai_5",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8118248969219624,
+      "r2_do_lech_chuan": 0.03171961565711247,
+      "r2_tung_hat_giong": [
+        0.7819,
+        0.7744,
+        0.8407,
+        0.807,
+        0.8551
+      ],
+      "n_test_trung_binh": 1978.4,
+      "n_dong_cau_noi_trung_binh": 792.4,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "ion_hba_10": {
+      "phep_chia": "ion_hba_10",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8091902848579666,
+      "r2_do_lech_chuan": 0.05761296210600545,
+      "r2_tung_hat_giong": [
+        0.7178,
+        0.816,
+        0.8326,
+        0.786,
+        0.8935
+      ],
+      "n_test_trung_binh": 2762.6,
+      "n_dong_cau_noi_trung_binh": 321.2,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "ion_hba_15": {
+      "phep_chia": "ion_hba_15",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.7548876262407904,
+      "r2_do_lech_chuan": 0.10142827718399923,
+      "r2_tung_hat_giong": [
+        0.5638,
+        0.8378,
+        0.8227,
+        0.8113,
+        0.7388
+      ],
+      "n_test_trung_binh": 2129.8,
+      "n_dong_cau_noi_trung_binh": 975.6,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "ion_hba_20": {
+      "phep_chia": "ion_hba_20",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8222687659139105,
+      "r2_do_lech_chuan": 0.01828253169419467,
+      "r2_tung_hat_giong": [
+        0.8324,
+        0.8504,
+        0.8133,
+        0.8192,
+        0.7961
+      ],
+      "n_test_trung_binh": 2839.0,
+      "n_dong_cau_noi_trung_binh": 955.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "ion_hba_5": {
+      "phep_chia": "ion_hba_5",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.6819078275213694,
+      "r2_do_lech_chuan": 0.14872146761553273,
+      "r2_tung_hat_giong": [
+        0.5257,
+        0.8334,
+        0.548,
+        0.8848,
+        0.6176
+      ],
+      "n_test_trung_binh": 283.6,
+      "n_dong_cau_noi_trung_binh": 411.6,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "ngau_nhien": {
+      "phep_chia": "ngau_nhien",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.9711075899423538,
+      "r2_do_lech_chuan": 0.00750027965056186,
+      "r2_tung_hat_giong": [
+        0.9658,
+        0.9775,
+        0.9787,
+        0.9745,
+        0.9591
+      ],
+      "n_test_trung_binh": 4270.0,
+      "n_dong_cau_noi_trung_binh": 0.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "tanimoto_hba_de": {
+      "phep_chia": "tanimoto_hba_de",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.7796200998453605,
+      "r2_do_lech_chuan": 0.016053511509825674,
+      "r2_tung_hat_giong": [
+        0.7579,
+        0.7816,
+        0.7909,
+        0.7658,
+        0.8019
+      ],
+      "n_test_trung_binh": 8297.0,
+      "n_dong_cau_noi_trung_binh": 1367.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "tanimoto_hba_kho": {
+      "phep_chia": "tanimoto_hba_kho",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.7026722418573296,
+      "r2_do_lech_chuan": 0.036752693147302604,
+      "r2_tung_hat_giong": [
+        0.6758,
+        0.7658,
+        0.7224,
+        0.6814,
+        0.668
+      ],
+      "n_test_trung_binh": 3205.0,
+      "n_dong_cau_noi_trung_binh": 966.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "tanimoto_hba_vua": {
+      "phep_chia": "tanimoto_hba_vua",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.7241449542245509,
+      "r2_do_lech_chuan": 0.017318028963640236,
+      "r2_tung_hat_giong": [
+        0.7508,
+        0.7278,
+        0.7304,
+        0.7,
+        0.7117
+      ],
+      "n_test_trung_binh": 2731.0,
+      "n_dong_cau_noi_trung_binh": 2881.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "tanimoto_hbd_de": {
+      "phep_chia": "tanimoto_hbd_de",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.7635880080212023,
+      "r2_do_lech_chuan": 0.016761509722023057,
+      "r2_tung_hat_giong": [
+        0.7815,
+        0.7452,
+        0.7757,
+        0.7414,
+        0.7741
+      ],
+      "n_test_trung_binh": 4445.0,
+      "n_dong_cau_noi_trung_binh": 773.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "tanimoto_hbd_kho": {
+      "phep_chia": "tanimoto_hbd_kho",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.7103024623991704,
+      "r2_do_lech_chuan": 0.01968278551178288,
+      "r2_tung_hat_giong": [
+        0.7046,
+        0.7379,
+        0.7119,
+        0.6778,
+        0.7193
+      ],
+      "n_test_trung_binh": 2357.0,
+      "n_dong_cau_noi_trung_binh": 3255.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    },
+    "tanimoto_hbd_vua": {
+      "phep_chia": "tanimoto_hbd_vua",
+      "trang_thai": "on_dinh",
+      "n_hat_giong": 5,
+      "hat_giong_bi_loai": [],
+      "r2_trung_binh": 0.8318889984123798,
+      "r2_do_lech_chuan": 0.003200143190053461,
+      "r2_tung_hat_giong": [
+        0.827,
+        0.8305,
+        0.8316,
+        0.8337,
+        0.8366
+      ],
+      "n_test_trung_binh": 7416.0,
+      "n_dong_cau_noi_trung_binh": 1017.0,
+      "van_tay": {
+        "phien_ban_ma": "v2.47_2026-09-29",
+        "bam_ma": {
+          "chia_du_lieu.py": "5dc018d5740b2145",
+          "dac_trung.py": "ccc6bb858d3f7752",
+          "huan_luyen.py": "5176cfac357b662b",
+          "engine.py": "c654ded80219ab18",
+          "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+          "ho_duong.py": "196713c59e8d1b54"
+        },
+        "bam_khai_bao_chung": "95355c123317eb0b",
+        "file_du_lieu": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+        "bam_du_lieu": "ff70e9a83d5e3d52",
+        "khai_bao_nhanh": {
+          "il_du_lieu_phu": true,
+          "csv": "viscosity_natural_product_like_filtered_dedup_v293.csv",
+          "cot_muc_tieu": "target_value",
+          "bien_doi": "log10",
+          "cot_smiles": [
+            "component1_smiles",
+            "component2_smiles",
+            "component3_smiles"
+          ],
+          "doi_ten_cot": {},
+          "cot_phai_bien_thien": [
+            "x1",
+            "temperature_k"
+          ],
+          "cot_vai_tro": [
+            "id_vai_tro_1",
+            "id_vai_tro_2",
+            "id_vai_tro_3"
+          ],
+          "hon_hop_nang_cao": true,
+          "them_ap_suat": false,
+          "them_x3": true,
+          "them_tm_hm": false,
+          "co_ba_cau_tu": false
+        },
+        "cau_hinh": {
+          "thuat_toan": "catboost",
+          "nen": "rdkit_only",
+          "peoe": true
+        },
+        "sieu_tham_so": {
+          "loss_function": "RMSE",
+          "eval_metric": "RMSE",
+          "iterations": 12000,
+          "learning_rate": 0.05,
+          "depth": 6,
+          "l2_leaf_reg": 30.0,
+          "early_stopping_rounds": 50,
+          "allow_writing_files": false,
+          "random_strength": 2.0,
+          "subsample": 0.8
+        },
+        "n_bit": 2048,
+        "ban_kinh": 2,
+        "ty_le_theo_doi": 0.15,
+        "hat_giong": [
+          42,
+          123,
+          999,
+          7,
+          2024
+        ],
+        "n_dong": 18638,
+        "so_chieu": 1069,
+        "thu_vien": {
+          "rdkit": "2024.03.5",
+          "xgboost": "2.1.4",
+          "catboost": "1.2.10",
+          "sklearn": "1.3.2",
+          "numpy": "1.24.4",
+          "pandas": "2.0.3"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+ "tep": "te_true_natural_product_like_dung_lai_v193.csv",
+ "nhanh": "te",
+ "nhan": "DESignSolvents",
+ "so_dong_day_du": 4300,
+ "so_dong_bo": 160,
+ "sha256_ban_day_du": "f03c5eec0c4d4e75cf2b5a6800b76e37deaa088e3a54e3f8324e0320736609b2",
+ "bam16_ban_day_du": "f03c5eec0c4d4e75",
+ "sha256_ban_cong_khai": "ff73bb072674906f9cad55544296f7b9990127f4311d2974fd490f2671714bfe",
+ "xuong_dong": "\r\n",
+ "bom": false,
+ "cot_bi_bo": [
+  "target_value"
+ ],
+ "cot_bi_bo_khong_rong": [
+  "target_value"
+ ],
+ "kich_thuoc_nhom": 50,
+ "nhom": [
+  {
+   "tu": 0,
+   "den": 50,
+   "vi_tri_dau": 1196,
+   "vi_tri_cuoi": 1245,
+   "so_dong_da_hieu_chinh": 1,
+   "sha256": "95b4fef94ab38d7fe4a774041b93f9deb2f656048873709ebe64c9cec4cadd7a"
+  },
+  {
+   "tu": 50,
+   "den": 100,
+   "vi_tri_dau": 1246,
+   "vi_tri_cuoi": 1295,
+   "so_dong_da_hieu_chinh": 20,
+   "sha256": "71841e63ea8e4a80670871469244bb0f951c48ca0782c4bcfa0779047bcac9b0"
+  },
+  {
+   "tu": 100,
+   "den": 160,
+   "vi_tri_dau": 1296,
+   "vi_tri_cuoi": 1355,
+   "so_dong_da_hieu_chinh": 35,
+   "sha256": "fa17e2b9b23771d23fe18e919e6fa46d3def9b9fe276994a6b4381291da37c31"
+  }
+ ],
+ "designsolvents": {
+  "kho": "https://github.com/acid-design-lab/DESignSolvents",
+  "tep": "Melting_temperature.csv",
+  "duong_dan_trong_kho": "MELTING_TEMPERATURE/Melting_temperature.csv",
+  "md5_ban_doi_chieu": "9680036d0934b46831e968ed350819ae",
+  "so_dong_ban_doi_chieu": 2259,
+  "cot_gia_tri": "Tmelt, K",
+  "khoa": "source_row_id (chỉ số dòng tính từ 0, không kể tiêu đề)",
+  "cach_ghi_so": "repr(float(giá trị)), ví dụ 260 thành 260.0",
+  "so_dong_trung_gia_tri": 104,
+  "so_dong_da_hieu_chinh": 56,
+  "so_dong_smiles_khac_ban_doi_chieu": 2,
+  "trich_dan": "Odegova và cộng sự, Green Chem. 2024, 26, 3958, doi 10.1039/d3gc04533a"
+ },
+ "nguon": {
+  "source_dataset": [
+   "melting_temp_literature"
+  ],
+  "source_file": [
+   "Melting_temperature.csv"
+  ]
+ }
+}

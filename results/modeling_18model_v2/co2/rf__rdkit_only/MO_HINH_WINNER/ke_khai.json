@@ -1,0 +1,126 @@
+{
+  "CANH_BAO": "Mô hình học trên TRỌN bộ dữ liệu, không chừa tập kiểm tra. r2_trong_mau KHÔNG phải số hiệu năng và KHÔNG được đưa vào báo cáo, slide hay abstract. Số hiệu năng duy nhất hợp lệ là chỉ số Thực dụng của lưới (28 ứng viên, tom_tat.json).",
+  "muc_dich": "dự đoán cho sàng lọc",
+  "khai_tap_theo_doi": "RF học trọn bộ dữ liệu (không dừng sớm).",
+  "van_tay": {
+    "phien_ban_ma": "v2.47_2026-09-29",
+    "bam_ma": {
+      "chia_du_lieu.py": "5dc018d5740b2145",
+      "dac_trung.py": "ccc6bb858d3f7752",
+      "huan_luyen.py": "5176cfac357b662b",
+      "engine.py": "c654ded80219ab18",
+      "des_mpl_modeling.py": "97ec7e37ad58d1b3",
+      "ho_duong.py": "196713c59e8d1b54"
+    },
+    "bam_khai_bao_chung": "9216c03a150dac86",
+    "file_du_lieu": "CO2_database_clean_v168_dedup.csv",
+    "bam_du_lieu": "713e9669b3c25797",
+    "khai_bao_nhanh": {
+      "csv": "CO2_database_clean_v168_dedup.csv",
+      "cot_muc_tieu": "ln_x",
+      "bien_doi": "khong",
+      "cot_smiles": [
+        "HBA_smiles",
+        "HBD_smiles",
+        null
+      ],
+      "doi_ten_cot": {
+        "XHBA": "x1",
+        "XHBD": "x2",
+        "T(K)": "temperature_k",
+        "P(bar)": "pressure_bar"
+      },
+      "cot_phai_bien_thien": [
+        "x1",
+        "temperature_k",
+        "pressure_bar"
+      ],
+      "cot_vai_tro": [
+        "id_vai_tro_1",
+        "id_vai_tro_2"
+      ],
+      "hon_hop_nang_cao": true,
+      "them_ap_suat": true,
+      "them_x3": false,
+      "them_tm_hm": false,
+      "co_ba_cau_tu": false
+    },
+    "cau_hinh": {
+      "thuat_toan": "rf",
+      "nen": "rdkit_only",
+      "peoe": false
+    },
+    "sieu_tham_so": {
+      "n_estimators": 500,
+      "max_features": 0.5,
+      "max_depth": 30,
+      "min_samples_leaf": 1,
+      "n_jobs": -1
+    },
+    "n_bit": 2048,
+    "ban_kinh": 2,
+    "ty_le_theo_doi": 0.15,
+    "hat_giong": [
+      42,
+      123,
+      999,
+      7,
+      2024
+    ],
+    "n_dong": 3923,
+    "so_chieu": 1062,
+    "thu_vien": {
+      "rdkit": "2024.03.5",
+      "xgboost": "2.1.4",
+      "catboost": "1.2.10",
+      "sklearn": "1.3.2",
+      "numpy": "1.24.4",
+      "pandas": "2.0.3"
+    }
+  },
+  "nhanh": "co2",
+  "cau_hinh": {
+    "thuat_toan": "rf",
+    "nen": "rdkit_only",
+    "peoe": false
+  },
+  "ten_cau_hinh": "rf__rdkit_only",
+  "seed": 42,
+  "file_du_lieu": "CO2_database_clean_v168_dedup.csv",
+  "bam_du_lieu": "713e9669b3c25797",
+  "n_dong": 3923,
+  "n_he": 150,
+  "n_dong_hoc_phu": 0,
+  "so_chieu_dac_trung": 1062,
+  "tham_so": {
+    "n_estimators": 500,
+    "max_features": 0.5,
+    "max_depth": 30,
+    "min_samples_leaf": 1,
+    "n_jobs": -1
+  },
+  "ghi_chu_huan_luyen": {
+    "dung_som": false,
+    "n_hoc": 3923,
+    "n_theo_doi": 0,
+    "tach": "khong"
+  },
+  "cham_tran_vong_lap": false,
+  "r2_trong_mau": {
+    "r2": 0.9982145512246233,
+    "rmse": 0.059674861019739386,
+    "mae": 0.03596305649401484
+  },
+  "phien_ban_thu_vien": {
+    "rdkit": "2024.03.5",
+    "xgboost": "2.1.4",
+    "catboost": "1.2.10",
+    "sklearn": "1.3.2",
+    "numpy": "1.24.4",
+    "pandas": "2.0.3"
+  },
+  "bam_khai_bao_chung": "9216c03a150dac86",
+  "giay": 19.2,
+  "file_mo_hinh": "mo_hinh.joblib",
+  "bam_mo_hinh": "85678ba996e90126"
+}

@@ -1,0 +1,114 @@
+{
+  "co2": {
+    "loai": "don",
+    "ten": "rf__rdkit_only",
+    "tam": false,
+    "ngay": "2026-10-07T20:34",
+    "thanh_vien": [
+      {
+        "thuat_toan": "rf",
+        "nen": "rdkit_only",
+        "peoe": false,
+        "thu_muc": "results/modeling_18model_v2/co2/rf__rdkit_only/MO_HINH_WINNER"
+      }
+    ],
+    "hieu_nang": {
+      "r2_thuc_dung": 0.5377338776558027,
+      "r2_thuc_dung_trung_vi": 0.7293250718344875,
+      "r2_thuc_dung_trong_so_n_test": 0.6752359199790112,
+      "n_phep_chia_thuc_dung": 10,
+      "r2_nho_nhat": -0.9050296189800465,
+      "nguon": "results/modeling_18model_v2/co2/rf__rdkit_only/tom_tat.json"
+    }
+  },
+  "te": {
+    "loai": "ensemble",
+    "ten": "E1__morgan_only",
+    "tam": false,
+    "ngay": "2026-10-12T09:34",
+    "thanh_vien": [
+      {
+        "thuat_toan": "catboost",
+        "nen": "morgan_only",
+        "peoe": false,
+        "thu_muc": "results/modeling_18model_v2/te/catboost__morgan_only/MO_HINH_WINNER"
+      },
+      {
+        "thuat_toan": "xgb",
+        "nen": "morgan_only",
+        "peoe": false,
+        "thu_muc": "results/modeling_18model_v2/te/xgb__morgan_only/MO_HINH_WINNER"
+      },
+      {
+        "thuat_toan": "rf",
+        "nen": "morgan_only",
+        "peoe": false,
+        "thu_muc": "results/modeling_18model_v2/te/rf__morgan_only/MO_HINH_WINNER"
+      }
+    ],
+    "hieu_nang": {
+      "r2_thuc_dung": 0.83354068694638,
+      "r2_thuc_dung_trung_vi": 0.857258548625526,
+      "r2_thuc_dung_trong_so_n_test": 0.8537186239519723,
+      "n_phep_chia_thuc_dung": 11,
+      "r2_nho_nhat": 0.6806328783688732,
+      "nguon": "results/modeling_18model_v2/te/ENSEMBLE__E1__morgan_only/tom_tat.json"
+    }
+  },
+  "cond": {
+    "loai": "don",
+    "ten": "catboost__rdkit_only",
+    "tam": false,
+    "ngay": "2026-10-06T09:48",
+    "thanh_vien": [
+      {
+        "thuat_toan": "catboost",
+        "nen": "rdkit_only",
+        "peoe": false,
+        "thu_muc": "results/modeling_18model_v2/cond/catboost__rdkit_only/MO_HINH_WINNER"
+      }
+    ],
+    "hieu_nang": {
+      "r2_thuc_dung": 0.25012467479006995,
+      "r2_thuc_dung_trung_vi": 0.41621809898735934,
+      "r2_thuc_dung_trong_so_n_test": 0.3902723444093471,
+      "n_phep_chia_thuc_dung": 10,
+      "r2_nho_nhat": -0.8595097502719211,
+      "nguon": "results/modeling_18model_v2/cond/catboost__rdkit_only/tom_tat.json"
+    }
+  },
+  "visc": {
+    "loai": "ensemble",
+    "ten": "E1__rdkit_only_peoe",
+    "tam": false,
+    "ngay": "2026-10-12T09:37",
+    "thanh_vien": [
+      {
+        "thuat_toan": "catboost",
+        "nen": "rdkit_only",
+        "peoe": true,
+        "thu_muc": "results/modeling_18model_v2/visc/catboost__rdkit_only_peoe/MO_HINH_WINNER"
+      },
+      {
+        "thuat_toan": "xgb",
+        "nen": "rdkit_only",
+        "peoe": true,
+        "thu_muc": "results/modeling_18model_v2/visc/xgb__rdkit_only_peoe/MO_HINH_WINNER"
+      },
+      {
+        "thuat_toan": "rf",
+        "nen": "rdkit_only",
+        "peoe": true,
+        "thu_muc": "results/modeling_18model_v2/visc/rf__rdkit_only_peoe/MO_HINH_WINNER"
+      }
+    ],
+    "hieu_nang": {
+      "r2_thuc_dung": 0.8266359039278658,
+      "r2_thuc_dung_trung_vi": 0.8483701549583834,
+      "r2_thuc_dung_trong_so_n_test": 0.8387835532221409,
+      "n_phep_chia_thuc_dung": 11,
+      "r2_nho_nhat": 0.696027769291698,
+      "nguon": "results/modeling_18model_v2/visc/ENSEMBLE__E1__rdkit_only_peoe/tom_tat.json"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Nếu dùng mã hoặc mô hình này, vui lòng trích dẫn như dưới đây và trích dẫn các bài báo gốc của dữ liệu (cột doi_chuan)."
+type: software
+title: "NADES-ML-VietNam: Dữ liệu, mô hình học máy và công cụ sàng lọc dung môi eutectic sâu tự nhiên của đề tài NADES-Agent"
+authors:
+  - family-names: "Nguyễn"
+    given-names: "Bảo An"
+    orcid: "https://orcid.org/0009-0000-9711-2559"
+  - family-names: "Phạm"
+    given-names: "Tấn Hùng"
+version: "1.0.2"
+doi: "10.5281/zenodo.23885407"
+license: MIT
+keywords:
+  - deep eutectic solvents
+  - NADES
+  - machine learning
+  - screening

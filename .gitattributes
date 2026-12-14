@@ -1,0 +1,5 @@
+# Mã lõi, dữ liệu và bảng Tm được băm SHA-256 từng byte trong vân tay mô hình: git không được đổi kiểu xuống dòng.
+* -text
+*.joblib binary
+*.cbm binary
+*.ubj binary

@@ -1,0 +1,30 @@
+# Kiểm nhanh repo trên máy Linux của GitHub Actions: biên dịch, nạp mô-đun, dự đoán một hỗn hợp, tính lại hiệu năng,
+# đối chiếu SHA256SUMS.txt (kiem_tra_nhanh.py). Không dùng bí mật nào.
+# Vì sao dùng uv: mô hình được huấn luyện và ghim thư viện trên Python 3.8, phiên bản đã hết hỗ trợ và có thể không còn sẵn trên ảnh
+# Ubuntu mới của GitHub (actions/setup-python phụ thuộc danh sách bản dựng sẵn). uv (astral-sh/setup-uv) tự tải bản CPython 3.8 độc lập
+# rồi cài đúng requirements.txt vào môi trường ảo, nên không phụ thuộc ảnh máy chạy. Phiên bản action ghim theo nhãn chính.
+name: kiem-tra
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Cài Python 3.8 và thư viện ghim
+        run: |
+          uv python install 3.8
+          uv venv --python 3.8 .venv
+          uv pip install --python .venv/bin/python -r requirements.txt
+      - name: Kiểm nhanh
+        env:
+          PYTHONUTF8: "1"
+        run: .venv/bin/python kiem_tra_nhanh.py

@@ -1,0 +1,26 @@
+# bí mật: không bao giờ đưa lên
+.env
+.env.*
+*.key
+.credentials.json
+.streamlit/secrets.toml
+.claude/
+
+# nhật ký, bộ đệm, tệp sinh khi chạy
+_nhat_ky/
+_nhat_ky_web/
+_nhat_ky_gia/
+__pycache__/
+*.pyc
+NADES_AGENT/_bo_dem/
+NADES_AGENT/_lich_su_cau_hinh/
+results/sang_loc/
+results/tim_thanh_phan/
+
+# dựng lại dữ liệu đầy đủ Tₑ, η, σ: bản công khai giữ lại, bản dựng thử không khớp (tệp đầy đủ chứa dữ liệu NIST ILThermo hoặc
+# DESignSolvents, không commit)
+*.ban_cong_khai
+*_dung_lai_KHONG_KHOP.csv
+
+# tệp mô hình lớn tải từ bản ghi Zenodo, không commit
+results/modeling_18model_v2/visc/rf__rdkit_only_peoe/MO_HINH_WINNER/mo_hinh.joblib

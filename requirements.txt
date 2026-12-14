@@ -1,0 +1,13 @@
+# Python 3.8 (đã kiểm). Ghim đúng phiên bản đã huấn luyện mô hình: vân tay trong ke_khai.json ghi phiên bản
+# numpy, pandas, scikit-learn, xgboost, catboost, rdkit, lệch phiên bản thì công cụ từ chối nạp mô hình.
+# matplotlib, shap: phần giải thích SHAP của công cụ Sàng lọc.
+numpy==1.24.4
+pandas==2.0.3
+scikit-learn==1.3.2
+xgboost==2.1.4
+catboost==1.2.10
+rdkit==2024.3.5
+joblib==1.4.2
+scipy==1.10.0
+matplotlib==3.7.5
+shap==0.44.1

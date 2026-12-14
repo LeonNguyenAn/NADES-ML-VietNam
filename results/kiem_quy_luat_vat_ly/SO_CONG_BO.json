@@ -1,0 +1,180 @@
+{
+ "visc": {
+  "duoc_chon": {
+   "so_lieu": {
+    "so_day": 1614,
+    "dung_chieu": 1.0,
+    "don_dieu": 0.9975216852540273,
+    "spearman_ea": 0.8273904142592629,
+    "mae_ea": 6.402353325175167,
+    "mae_ea_hang_so": 10.78099146244651,
+    "ktc95_theo_nguon": {
+     "spearman_ea": [
+      0.7633991555781992,
+      0.875790059535224
+     ]
+    },
+    "spearman_ea_rieng_khu_muc": 0.39583418659795894
+   },
+   "so_diem": 14233,
+   "so_nguon": 182,
+   "ea_that_trung_vi": 33.11388223198636,
+   "ea_du_doan_trung_vi": 31.517361310537446,
+   "tung_luot": {
+    "so_luot": 53,
+    "so_day": 9605,
+    "dung_chieu": 1.0,
+    "don_dieu": 0.986985944820406
+   }
+  },
+  "moc": {
+   "so_lieu": {
+    "so_day": 1614,
+    "dung_chieu": 0.9993804213135068,
+    "don_dieu": 0.8482032218091697,
+    "spearman_ea": 0.40510146353599025,
+    "mae_ea": 10.37583651586641,
+    "mae_ea_hang_so": 10.78099146244651,
+    "ktc95_theo_nguon": {
+     "spearman_ea": [
+      0.2538690730195506,
+      0.5196830895192472
+     ]
+    },
+    "spearman_ea_rieng_khu_muc": 0.058628061442983256
+   }
+  }
+ },
+ "cond": {
+  "duoc_chon": {
+   "so_lieu": {
+    "so_day": 367,
+    "dung_chieu": 1.0,
+    "don_dieu": 0.9155313351498637,
+    "spearman_ea": 0.5439951077974213,
+    "mae_ea": 15.351125756213284,
+    "mae_ea_hang_so": 13.860331246822815,
+    "ktc95_theo_nguon": {
+     "spearman_ea": [
+      0.34262173199072876,
+      0.7002202330529564
+     ]
+    },
+    "spearman_ea_rieng_khu_muc": 0.3350915733402353
+   },
+   "so_diem": 3516,
+   "so_nguon": 55,
+   "ea_that_trung_vi": 30.177060551105598,
+   "ea_du_doan_trung_vi": 18.755356383944438,
+   "tung_luot": {
+    "so_luot": 43,
+    "so_day": 1491,
+    "dung_chieu": 0.9979879275653923,
+    "don_dieu": 0.8383635144198525
+   }
+  },
+  "moc": {
+   "so_lieu": {
+    "so_day": 367,
+    "dung_chieu": 0.9209809264305178,
+    "don_dieu": 0.48501362397820164,
+    "spearman_ea": 0.42257837393447406,
+    "mae_ea": 23.616230676334926,
+    "mae_ea_hang_so": 13.860331246822815,
+    "ktc95_theo_nguon": {
+     "spearman_ea": [
+      0.1477916898289102,
+      0.6110011610157987
+     ]
+    },
+    "spearman_ea_rieng_khu_muc": 0.22268768812753365
+   }
+  }
+ },
+ "co2": {
+  "duoc_chon": {
+   "so_lieu": {
+    "so_day": 557,
+    "dung_chieu": 1.0,
+    "dung_chieu_t": 1.0,
+    "spearman_doc": 0.34929369297751117,
+    "mae_doc": 0.24161130794998828,
+    "mae_doc_hang_so": 0.10942445966716194,
+    "mae_doc_bang_1": 0.10992246043767118,
+    "ktc95_theo_nguon": {
+     "spearman_doc": [
+      0.06490676720546332,
+      0.5800225699597782
+     ]
+    }
+   },
+   "so_diem": 3863,
+   "so_nguon": 52,
+   "doc_that_trung_vi": 0.9926473424388393,
+   "doc_du_doan_trung_vi": 0.8189292019375458,
+   "so_day_nhiet_do": 116,
+   "so_nguon_nhiet_do": 21,
+   "tung_luot": {
+    "so_luot": 47,
+    "so_day": 3335,
+    "dung_chieu": 1.0,
+    "don_dieu": null
+   }
+  },
+  "moc": {
+   "so_lieu": {
+    "so_day": 557,
+    "dung_chieu": 0.9946043165467626,
+    "dung_chieu_t": 0.6982758620689655,
+    "spearman_doc": 0.31099341294902916,
+    "mae_doc": 0.20853062871612224,
+    "mae_doc_hang_so": 0.10942445966716194,
+    "mae_doc_bang_1": 0.10992246043767118,
+    "ktc95_theo_nguon": {
+     "spearman_doc": [
+      0.09238277558533732,
+      0.5044233163613883
+     ]
+    }
+   }
+  }
+ },
+ "te": {
+  "duoc_chon": {
+   "so_lieu": {
+    "so_day": 327,
+    "rho_trung_vi": 0.9333333333333332,
+    "so_day_cuc_tieu_trong": 250,
+    "ti_le_rho_duoi_0_8": 0.328,
+    "lech_x_min": 0.09900000000000006,
+    "lech_x_min_moc_0_5": 0.14700000000000002,
+    "ktc95_theo_nguon": {
+     "rho_trung_vi": [
+      0.9085940813572393,
+      0.9500000000000001
+     ]
+    }
+   },
+   "so_diem": 4266,
+   "so_nguon": 83,
+   "lech_te_min_trung_vi": 9.948275812499986,
+   "ti_le_cuc_tieu_du_doan_nam_giua": 0.756
+  },
+  "moc": {
+   "so_lieu": {
+    "so_day": 327,
+    "rho_trung_vi": 0.35,
+    "so_day_cuc_tieu_trong": 250,
+    "ti_le_rho_duoi_0_8": 0.888,
+    "lech_x_min": 0.18700000000000006,
+    "lech_x_min_moc_0_5": 0.14700000000000002,
+    "ktc95_theo_nguon": {
+     "rho_trung_vi": [
+      0.2142857142857143,
+      0.4316450216450216
+     ]
+    }
+   }
+  }
+ }
+}

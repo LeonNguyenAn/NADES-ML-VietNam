@@ -1,0 +1,37 @@
+﻿viet_tat,doi,ten_chuan,ghi_chu
+"1,2-PDA",10.1016/j.molliq.2024.125351,1 2 propanediamine,BI LOAI
+AEEA,10.1016/j.molliq.2025.127463,2 2 aminoethylamino ethanol,theo nhan de bai
+Be,10.1021/acsomega.4c05705,betaine,
+ChCl,*,choline chloride,"dung chung, khong da nghia"
+DCA,10.1021/acs.iecr.5c03453,decanoic acid,⚠ chi dung cho bai NAY. DCA o bai khac co the la dicyanamide
+DEA,10.1021/acsomega.4c05705,diethanolamine,
+DES1,10.1016/j.molliq.2025.127463,choline chloride,"ChCl:AEEA = 1:3, nuoc 70 phan tram khoi luong"
+DES1,10.1016/j.seppur.2024.130559,methyltriphenylphosphonium bromide,"MTPPB:MDEA = 1:7, BI LOAI"
+DES1,10.1021/acs.iecr.5c03453,methyltrioctylammonium chloride,"MTTAC:LAA = 1:1,001"
+DES2,10.1016/j.molliq.2025.127463,choline chloride,"ChCl:AEEA = 1:2, nuoc 70 phan tram khoi luong"
+DES2,10.1016/j.seppur.2024.130559,methyltriphenylphosphonium bromide,"MTPPB:MDEA = 1:10, BI LOAI"
+DES2,10.1021/acs.iecr.5c03453,methyltrioctylammonium chloride,"MTTAC:LAA = 1:1,989"
+DES3,10.1016/j.molliq.2025.127463,choline chloride,"ChCl:AEEA = 1:3, nuoc 50 phan tram khoi luong"
+DES3,10.1016/j.seppur.2024.130559,methyltriphenylphosphonium bromide,"MTPPB:MDEA = 1:16, BI LOAI"
+DES3,10.1021/acs.iecr.5c03453,methyltrioctylammonium chloride,"MTTAC:DCA = 1:2,999"
+DES4,10.1016/j.molliq.2025.127463,choline chloride,"ChCl:AEEA = 1:2, nuoc 50 phan tram khoi luong"
+DES4,10.1016/j.seppur.2024.130559,methyltriphenylphosphonium bromide,"MTPPB:MDEA = 1:20, BI LOAI"
+DES4,10.1021/acs.iecr.5c03453,tetrabutylammonium chloride,"TBAC:DCA = 1:3,005"
+DPG,10.1016/j.molliq.2024.125351,CHUA_XAC_DINH,"dipropylene glycol, co nhieu dong phan, phai doc bai"
+DecA,10.1021/acs.jced.7b00534,decanoic acid,
+EG,*,ethylene glycol,dung chung
+LAA,10.1021/acs.iecr.5c03453,lauric acid,
+MAPA,10.1016/j.jct.2024.107327,3 methylamino propylamine,BI LOAI
+MPA,10.1016/j.jct.2024.107327,3 amino 1 propanol,BI LOAI
+MTPPB,10.1016/j.seppur.2024.130559,methyltriphenylphosphonium bromide,CAS 1779-49-3
+MTTAC,10.1021/acs.iecr.5c03453,methyltrioctylammonium chloride,
+N4444-Br,10.1021/acs.jced.7b00534,tetrabutylammonium bromide,
+N4444-Cl,10.1021/acs.jced.7b00534,tetrabutylammonium chloride,ky hieu Nxxxx dem so cacbon tung mach
+N8881-Br,10.1021/acs.jced.7b00534,methyltrioctylammonium bromide,
+N8881-Cl,10.1021/acs.jced.7b00534,methyltrioctylammonium chloride,ba mach C8 va mot mach C1
+N8888-Br,10.1021/acs.jced.7b00534,tetraoctylammonium bromide,
+N8888-Cl,10.1021/acs.jced.7b00534,tetraoctylammonium chloride,
+Pure DES,10.1016/j.molliq.2023.121310,choline chloride,ChCl:MDEA = 1:6. Cac he DES-Pz cua bai nay BI LOAI vi piperazin
+Pz,10.1016/j.molliq.2023.121310,piperazine,BI LOAI
+TBAC,10.1021/acs.iecr.5c03453,tetrabutylammonium chloride,
+TEG,*,triethylene glycol,
