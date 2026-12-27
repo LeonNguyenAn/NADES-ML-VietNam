@@ -72,6 +72,7 @@ import numpy as np
 import pandas as pd
 
 from nades_agent import GOC_DES, THU_MUC_AGENT
+from nades_agent import bien_tm_du_doan as BT
 from nades_agent import dinh_danh as DD
 from nades_agent import dung_hang as DH
 from nades_agent import goi_mo_hinh as GM
@@ -79,7 +80,19 @@ from nades_agent import kiem_vat_ly as VL
 from nades_agent import mien_ap_dung as MA
 from nades_agent import phan_loai as PL
 
-PHIEN_BAN = ("sang_loc v1.7 (13/10/2026 chiều: DES loại V bỏ thành phần có nhiệt độ hoá lỏng dự đoán thấp hơn đường lỏng dung dịch lý "
+PHIEN_BAN = ("sang_loc v1.12 (20/12/2026 chiều: luật 9 tầng 2 chặn khung dược chất hướng thần và tiền chất (KHUNG_HUONG_THAN_TANG2); kho ba tầng mở rộng tầng 1 theo bài báo IECR Mục 2.7 – thêm tiền chất DES của "
+             "DESignSolvents, Faraji 2026, Peng DES-Agent đã qua luật kho tầng 2 (TANG1_MO_RONG.csv); kho vietherb không đổi; "
+             "v1.11 20/12/2026: tầng 2 lọc thêm nhóm chức không bền hay phản ứng, amin thơm bậc một và hai, 15 chất bị kiểm soát theo khoá InChIKey14 – enamin, imin N–H, vòng azo no, ynal, "
+             "cyanohydrin, N–halogen, peroxide mạch hở, nitroso, azide, diazo, acyl halide, anhydride, ketene, carbodiimide, isocyanate, "
+             "aziridine, isothiocyanate kèm nhóm ái nhân, sulfonyl/P/S-halide, isocyanide, diazoni, este nitrat, nitramine, oxaziridine, "
+             "dioxirane, acid thiocarboxylic, acyl cyanide, acid sulfenic, phosphine P–H, acid carbamic, monoeste carbonic, gem-diol và "
+             "hemiacetal mạch hở, quinone methide, thioceton, α-halogen ceton, bromide/iodide alkyl, α và β-halogen amin, hydroxylamine, "
+             "nhận Michael đầu mạch, từ hai nhóm nitro – và viết thường tên in hoa; kho vietherb không đổi; "
+             "v1.10 19/12/2026: kho ba tầng lọc chất không bền của tầng 2 – gốc tự do, carben, enol, dưới 5 nguyên tử nặng, "
+             "nguyên tố lạ, hỗn hợp không phải muối – và làm sạch tên; kho vietherb không đổi; "
+             "v1.9 17/12/2026: biến NADES_KHO, kho ba tầng cho web, cặp một phía tầng 1, cột tầng; kho vietherb giữ nguyên luật v1.8; "
+             "v1.8 16/12/2026: chất thiếu Tₘ thực nghiệm dùng Tₘ dự đoán của kho toàn cầu, mỗi cặp mang loại Tₘ và biên lỏng "
+             "riêng, ba luật loại dựa vào Tₘ nới thêm đúng biên đó; v1.7 13/10/2026 chiều: DES loại V bỏ thành phần có nhiệt độ hoá lỏng dự đoán thấp hơn đường lỏng dung dịch lý "
              "tưởng tại đúng tỉ lệ quá 50 K, HAN_CHE G15; v1.6 13/10/2026: chất CMR hài hoà loại 1A, 1B không được ghép cặp; v1.5 12/10/2026 khuya: σ của hỗn hợp khô không tạo ion ngoài miền, σ dự đoán và cận dưới khoảng 90 % cắt tại 0, "
              "DES loại V chỉ ghép chất có vị trí liên kết hydro; "
              "v1.4 chiều: tỉ lệ cộng tinh dự đoán chỉ nhận trong 1:6 đến 6:1; v1.3 cùng ngày: bỏ chất trung tính "
@@ -106,6 +119,22 @@ def cuc_tieu_khong_la_cong_tinh(cuc_tieu_o_bien: bool, x_eu: float, tai_ti_le_ng
 # Bảng `T_SOI_UNG_VIEN.csv` do `src/training_v2/ghep_t_soi_ung_vien.py` ghép (PubChem chính, Wikidata bổ sung, cột `nguon_t_soi`, soát
 # tay có lý do trong cột `soat_tay`). Chất không có số trong bảng được GIỮ (phần lớn là hợp chất thiên nhiên lớn, không bay hơi; danh sách chất nhỏ thiếu số khai ở hồ sơ soát lượt 10).
 F_T_SOI = GOC_DES / "data" / "processed" / "screening_library" / "T_SOI_UNG_VIEN.csv"
+# 17/12/2026 (v1.9, kho ba tầng cho web DES-Agent, results/kho_toan_cau_web_1712/THIET_KE.md): biến NADES_KHO chọn kho. `vietherb` (mặc
+# định, luận văn) giữ đúng kho và luật v1.8. `ba_tang` thêm chất của kho toàn cầu v2 (tầng 2) vào kho của lượt; ba tầng: 1 = chất của dữ
+# liệu bốn nhánh (tiền chất DES thương mại), 2 = COCONUT, ChEBI, LOTUS, PubChem, 3 = VietHerb. Chỉ cặp có ÍT NHẤT MỘT chất tầng 1, hoặc cả
+# hai chất VietHerb, vào lượt (quyết định của đề tài, SO_GHI.md). Chất toàn cầu mới đọc T sôi từ F_T_SOI_V2, CMR và
+# H334/H317 từ F_GHS_HL (bảng GHS tải hàng loạt của PubChem; chất vắng bảng là chưa có phân loại hài hoà, không phải chưa tra).
+F_KHO_V2 = GOC_DES / "data" / "processed" / "screening_library" / "kho_toan_cau_v2.csv"
+F_T_SOI_V2 = GOC_DES / "data" / "processed" / "screening_library" / "TSOI_KHO_TOAN_CAU_V2.csv"
+F_GHS_HL = GOC_DES / "data" / "processed" / "screening_library" / "GHS_HANG_LOAT.csv"
+F_DAC_TRUNG_V2 = GOC_DES / "data" / "processed" / "screening_library" / "KHO_TOAN_CAU_V2_DAC_TRUNG.csv.gz"
+# 20/12/2026 (v1.12, quyết định của đề tài, results/mo_rong_tang1_2012/THIET_KE.md): tầng 1 của kho ba tầng = chất của dữ liệu
+# học + tiền chất DES đã công bố (DESignSolvents, Faraji 2026, Peng DES-Agent) đã qua luật kho tầng 2, dựng bằng
+# src/training_v2/dung_tang1_mo_rong.py. Chất đã ở tầng 2, 3 thì nâng lên tầng 1; chất chưa có thì thêm (Tₘ, T sôi, GHS ở chính tệp,
+# Tₘ dự đoán ở goi_mo_hinh.F_TM_DU_DOAN_TANG1). DUNG_TANG1_MO_RONG = False chỉ dùng khi dựng tệp đó (kho đối chiếu trước khi mở rộng).
+F_TANG1_MO_RONG = GOC_DES / "data" / "processed" / "screening_library" / "TANG1_MO_RONG.csv"
+DUNG_TANG1_MO_RONG = True
+TANG_DU_LIEU, TANG_TOAN_CAU, TANG_VIETHERB = 1, 2, 3
 NGUONG_SOI_C = 150.0
 T_TE = 298.15                                    # cột nhiệt độ của nhánh Tₑ là hằng 298,15 K (như tinh_chat.T_TE)
 TI_LE_UNG_VIEN = [(1, 1), (1, 2), (1, 3), (1, 4)]  # HBA : HBD - mật độ dữ liệu cao nhất (CAC_TAC_TU, điều kiện mặc định)
@@ -224,15 +253,344 @@ def dung_kho() -> pd.DataFrame:
                    "nguon": "+".join(x for x, c in (("du_lieu", h["nguon_du_lieu"]), ("vietherb", h["nguon_vietherb"])) if c),
                    "nhanh_du_lieu": ",".join(sorted(h["nguon_du_lieu"])),
                    "so_loai_cay_vn": h.get("so_loai_cay_vn", 0), "cay_vn": h.get("cay_vn", ""),
-                   "ho_thuc_vat": h.get("ho_thuc_vat", ""), "co_tm": MA._co_tm(tt["inchikey"], tt["inchikey14"])})
+                   "ho_thuc_vat": h.get("ho_thuc_vat", ""), "co_tm": MA._co_tm(tt["inchikey"], tt["inchikey14"]),
+                   # 16/12/2026 (đã duyệt thiết kế Tₘ dự đoán): Tₘ công cụ dùng cho chất này là Tₘ dự đoán
+                   "tm_du_doan": GM.nguon_tm_chat(tt["inchikey"], tt["inchikey14"]) == "du_doan",
+                   # 17/12/2026 (v1.9): tầng của chất, 1 nếu có trong dữ liệu bốn nhánh, không thì 3 (VietHerb); tầng 2 chỉ ở kho ba_tang
+                   "tang": TANG_DU_LIEU if h["nguon_du_lieu"] else TANG_VIETHERB})
     kho = pd.DataFrame(ra).sort_values("khoa").reset_index(drop=True)
+    if GM.che_do_kho() == "ba_tang":
+        kho = _them_kho_toan_cau(kho)
+        if DUNG_TANG1_MO_RONG:
+            kho = _mo_rong_tang1(kho)
     them_t_soi(kho)
     them_cmr(kho)                        # 13/10/2026: luật CMR hài hoà loại 1A/1B
     return kho
 
 
+def _dac_trung_kho_v2() -> pd.DataFrame:
+    """Cột tính bằng RDKit cho kho toàn cầu v2 (inchikey, khoa, mang_dien, ion_le, so_nhom_cho_h, so_vi_tri_lk_h), tính một lần và nhớ ở
+    F_DAC_TRUNG_V2 theo (kích thước, thời điểm sửa) của F_KHO_V2: dựng lại kho ba tầng mỗi lượt không phải chạy RDKit trên 136 nghìn chất."""
+    sig = "%d_%d" % (F_KHO_V2.stat().st_size, F_KHO_V2.stat().st_mtime_ns)
+    f_sig = F_DAC_TRUNG_V2.parent / (F_DAC_TRUNG_V2.name + ".sig")
+    if F_DAC_TRUNG_V2.exists() and f_sig.exists() and f_sig.read_text(encoding="utf-8") == sig:
+        return pd.read_csv(F_DAC_TRUNG_V2)
+    k = pd.read_csv(F_KHO_V2, usecols=["inchikey", "canonical_smiles"], low_memory=False)
+    s = k["canonical_smiles"].astype(str).tolist()
+    d = pd.DataFrame({"inchikey": k["inchikey"].astype(str), "khoa": [_khoa(x) for x in s], "mang_dien": [_co_dien(x) for x in s],
+                      "ion_le": [_ion_le(x) for x in s], "so_nhom_cho_h": [_so_cho_h(x) for x in s],
+                      "so_vi_tri_lk_h": [_so_vi_tri_lk_h(x) for x in s]})
+    d.to_csv(F_DAC_TRUNG_V2, index=False)
+    f_sig.write_text(sig, encoding="utf-8")
+    return d
+
+
+NGUYEN_TO_TANG2 = {"C", "H", "N", "O", "S", "P", "F", "Cl", "Br", "I"}
+SO_NGUYEN_TU_NANG_TOI_THIEU_TANG2 = 5
+_ENOL_DON = "[OX2H1][CX3;!$(C[CX3]=[O,N,S]);!$(C[CX2]#N)]=[CX3;!$(C[CX3]=[O,N,S]);!$(C[CX2]#N)]"
+
+
+# 20/12/2026 (v1.11, soát top 50 điện ly v1.10 và xem trước top CO₂): nhóm chức làm chất không bền hoặc phản ứng với cấu tử kia của
+# hỗn hợp (OH, NH, COOH của HBD, HBA). Mỗi dòng: (SMARTS, lý do). Kho v2 đã bỏ epoxide, hydrazine từ trước; đây cùng lý lẽ.
+NHOM_PHAN_UNG_TANG2 = [
+    ("[NX3;!H0;!$(N[#6]=[O,S]);!$(N[#6]=N)]-[CX3;!a;!$(C=[O,N,S])]=[CX3;!a;!$(C[CX3]=[O,N,S]);!$(C[CX2]#N);!$(C[N+](=O)[O-])]",
+     "enamin N–H không liên hợp (hỗ biến sang imin)"),
+    ("[CX3;!$(C(=N)[#7,#8,#16])]=[NX2H1]", "imin N–H (thuỷ phân, hỗ biến)"),
+    ("[OX2H1][CX4;!R][NX3;!$(N[#6]=O);!$(N[N+](=O)[O-])]", "hemiaminal mạch hở (tự tách)"),
+    ("[CX4][N;R;!a]=[N;R;!a]", "vòng azo no (pyrazoline, triazoline: dễ mất N₂)"),
+    ("[CX3H1](=O)[CX2]#[CX2]", "andehit nối ba (ynal, rất hoạt động)"),
+    ("[OX2H1][CX4][CX2]#N", "cyanohydrin (phân huỷ ra HCN)"),
+    ("[#7]-[F,Cl,Br,I]", "liên kết N–halogen (chất oxy hoá)"),
+    ("[OX2H1][OX2]", "hydroperoxide, peracid"),
+    ("[OX2;!R][OX2;!R]", "peroxide mạch hở"),
+    ("[#6,#7][NX2]=[OX1]", "hợp chất nitroso"),
+    ("N=[N+]=[N-]", "azide"),
+    ("[#6]=[N+]=[N-]", "hợp chất diazo"),
+    ("[CX3](=O)[Cl,Br,I]", "acyl halide"),
+    ("[CX3](=O)[OX2][CX3]=O", "anhydride"),
+    ("[CX3]=[CX2]=[OX1]", "ketene"),
+    ("N=C=N", "carbodiimide"),
+    ("N=C=O", "isocyanate"),
+    ("[CX4;r3]1[CX4;r3][NX3;r3]1", "aziridine (tác nhân alkyl hoá, như epoxide đã bỏ)"),
+    # 20/12/2026, đợt hai: quét toàn kho sau đợt một, các lớp còn sót
+    ("[SX4,SX3](=[OX1])[F,Cl,Br,I]", "sulfonyl hay sulfinyl halide"),
+    ("[#15]-[F,Cl,Br,I]", "liên kết P–halogen"),
+    ("[#16]-[F,Cl,Br,I]", "liên kết S–halogen"),
+    ("[CX1-]#[NX2+]", "isocyanide"),
+    ("[NX1]#[NX2+]", "muối diazoni"),
+    ("[OX2]-[N+](=O)[O-]", "este nitrat"),
+    ("[#7]-[N+](=O)[O-]", "nitramine"),
+    ("[CX4;r3]1[NX3;r3][OX2;r3]1", "oxaziridine"),
+    ("[OX2;r3][OX2;r3]", "dioxirane"),
+    ("[CX3](=O)[SX2H1]", "acid thiocarboxylic"),
+    ("[CX3](=O)[CX2]#N", "acyl cyanide"),
+    ("[SX2]-[OX2H1]", "acid sulfenic"),
+    ("[#15;!H0]", "liên kết P–H"),
+    # 20/12/2026, đợt ba: soát bằng mắt hoá học top 200 của hai hướng sau đợt hai
+    ("[SX2H1][CX3]=[CX3]", "dạng thioenol"),
+    ("[SX2H1][CX3;!$(C(=N)[NX3]);!$(C(=N)[OX2])]=[NX2]", "acid thioimidic (dạng hỗ biến của thioamide; thiourea giữ)"),
+    ("[CX3]=[CX2]=[NX2]", "ketenimine"),
+    ("[SX4](=[OX1])(=[OX1])[SX2]", "thiosulfonate"),
+    ("[NX3;!$(N=*);!$(N[#6]=[O,S,N]);!$(N[N+](=O)[O-])][NX3;!$(N=*);!$(N[#6]=[O,S,N])]", "liên kết N–N kiểu hydrazine"),
+    ("[SX2][NX3]", "liên kết S–N (sulfenamide)"),
+    ("[NX3;H1,H2;!$(N=*);!$(N[#6]=[O,S,N])][n]", "amin gắn N thơm (kiểu hydrazine)"),
+    ("[NX3;!$(N[#6]=[O,S,N])][CX4;H1,H2][OX2;!$([OX2][#6]=O)]", "N,O-acetal (aminal, thuỷ phân)"),
+    ("[NX3;!$(N[#6]=[O,S,N])][CX4;H1,H2][NX3;!$(N[#6]=[O,S,N])]", "aminal N,N (thuỷ phân)"),
+    ("[OX2H1][CX4][CX4][F,Cl,Br,I]", "halohydrin (đóng vòng thành epoxide)"),
+    ("[NX3][CX3](=O)[OX2H1]", "acid carbamic (tách ra amin và CO₂)"),
+    ("[OX2;!H1;!$([O-])][CX3](=O)[OX2H1]", "monoeste của acid carbonic"),
+    ("[OX2H1][CX4;!R][OX2H1]", "gem-diol mạch hở (dạng hydrat)"),
+    ("[OX2H1][CX4;!R][OX2;!H1;!$([O-])]", "hemiacetal mạch hở"),
+    ("[#6]=[#6]1[#6]=[#6][#6](=O)[#6]=[#6]1", "quinone methide"),
+    ("[#6][CX3;!$(C[#7,#8,#16])]=[SX1]", "thioaldehyde hay thioketone"),
+    ("[CX4]([F,Cl,Br,I])[CX3]=[OX1]", "α-halogen ceton (tác nhân alkyl hoá)"),
+    ("[CX4][Br,I]", "bromide hay iodide alkyl (tác nhân alkyl hoá)"),
+    ("[NX3][CX4][CX4][F,Cl,Br,I]", "β-halogen amin (kiểu nitrogen mustard)"),
+    ("[NX3][CX4][F,Cl,Br,I]", "α-halogen amin"),
+    ("[NX3;!$(N=*);!$(N[#6]=[O,S,N]);!$(N[N+](=O)[O-])][OX2H1]", "hydroxylamine tự do"),
+    ("[CX3H2]=[CX3;!$(C=O)][CX3](=[OX1])[#6,#7,#8]", "nhận Michael đầu mạch (acrylate, vinyl ceton, α-methylene lacton)"),
+    # 20/12/2026, đợt bốn: soát mắt top 300 của hai hướng sau đợt ba
+    ("[SX2;!$(S[#6]=O)][CX4;!R][OX2H1]", "thiohemiacetal mạch hở"),
+    ("[CX3;r4](=[OX1])[NX3;r4]", "β-lactam (mở vòng khi gặp amin hay alcohol)"),
+    ("[CX3]=[CX2]=[CX2]=[#6]", "cumulene (từ ba nối đôi liền)"),
+    ("[#6][SX2][CX2]#[NX1]", "este thiocyanat (muối thiocyanat vẫn giữ)"),
+    ("[NX3;!$(N[#6]=[O,S,N])][OX2][#6]", "alkoxyamine (liên kết N–O)"),
+    ("[NX3;!$(N[#6]=[O,S,N])][CX4][CX3H1]=[OX1]", "α-amino andehit"),
+    ("[#16;!H0;!$([SX2;H1])]", "lưu huỳnh hoá trị cao mang H"),
+    # Amin thơm (aniline): không phải chất chuyển hoá tự nhiên điển hình và là nhóm cảnh báo ung thư, nên không hợp làm cấu tử dung
+    # môi xanh. Giữ khi phân tử mang nhóm acid (PABA, acid anthranilic, acid sulfanilic) hay là amin thơm bậc ba.
+    ("[NX3;H1,H2;!$(N[#6]=[O,S,N]);!$(N[N,O,S]);!$([N+])]c1ccccc1", "amin thơm bậc một hay hai (nhóm cảnh báo ung thư)"),
+]
+MIEN_TRU_AMIN_THOM = "[$([CX3](=O)[OX2H1,OX1-]),$([SX4](=O)(=O)[OX2H1,OX1-])]"   # phân tử có nhóm acid thì giữ
+SO_NITRO_TOI_DA_TANG2 = 2   # từ hai nhóm nitro trở lên: nguy cơ chất nổ, không dùng làm dung môi
+_NITRO = "[N+](=O)[O-]"
+_ITC = "N=C=S"
+_NUC = "[OX2H1,SX2H1,$([NX3;!H0;!$(N[#6]=[O,S])])]"
+_PAT_TANG2: Optional[list] = None
+
+
+LOAI_TAY_TANG2 = {   # 19/12/2026, soát tay chất nhỏ tầng 2 còn lọt luật: số liệu sai nên luật không bắt được
+    "N#CS": "thiocyanic acid không tồn tại bền ở dạng tinh khiết; Tₘ trong bảng là của ion thiocyanate",
+    "CC1=CC1": "1-methylcyclopropene là khí (sôi khoảng 12 °C); Tₘ 100 °C trong bảng sai",
+}
+
+# 20/12/2026: chất bị kiểm soát theo Công ước 1961 và 1971 mà kho COCONUT, LOTUS và PubChem có (nhiều chất là alcaloit thực vật,
+# nên luật hoá học không bắt được). Web công khai không được đề xuất chúng làm cấu tử dung môi. Khoá 14 ký tự nên mọi đồng phân
+# lập thể và dạng mang điện của cùng một chất đều bị chặn (ví dụ levamfetamine, dextroamphetamine). Không lọc theo tên vì tên
+# chứa "nicotin" hay "methylenedioxy" trùng với vitamin B₃ và hàng trăm chất thực vật vô hại.
+KHOA14_KIEM_SOAT_TANG2 = {
+    "VAYOSLLFUXYJDT": "LSD",
+    "NGBBVGZWCFBOGO": "MDA",
+    "SHXWCVYOXRDMCX": "MDMA",
+    "CYQFCXCEBYINGO": "THC",
+    "KWTSXDURSIMDCE": "amphetamine",
+    "PUAQLLVFLMYYJJ": "cathinone",
+    "ZPUCINDJVBIVPJ": "cocaine",
+    "PJMPHNIQZUBGLI": "fentanyl",
+    "YQEZLKZALYSWHR": "ketamine",
+    "RHCSKNNOAZULRK": "mescaline",
+    "MYWUZJCMWCOHBA": "methamphetamine",
+    "LPLLVINFLBSFRP": "methcathinone",
+    "BQJCRHHNABKAKU": "morphine",
+    "JTJMJGYZQZDUJJ": "phencyclidine",
+    "SPCIYGNTAMCTRO": "psilocin",
+}
+
+
+# 20/12/2026 (review v1.12: diazepam, oxazepam, nordazepam, phenobarbital, MDEA lọt lên tầng 1 vì KHOA14_KIEM_SOAT_TANG2 chỉ có 15 khoá):
+# chặn theo KHUNG cấu trúc của các nhóm thuốc hướng thần, gây nghiện và tiền chất bị kiểm soát, áp cho tầng 2 và chất mới của tầng 1
+# (luật 9 của ly_do_loai_tang2). Quét kho v2 ngày 20/12 thấy các khung này chỉ khớp dược chất và alcaloit có hoạt tính (amphetamine,
+# cathinone, ephedrine, barbiturate, benzodiazepine, morphinan, pethidine, tryptamine N-alkyl, tetrahydro-β-carboline), không khớp
+# amino acid (phenylalanine có COOH ở vị trí α nên không khớp khung amphetamine).
+KHUNG_HUONG_THAN_TANG2 = [
+    ("c12ccccc1~[#7]~[#6]~[#6]~[#7]~[#6]~2", "benzodiazepine 1,4"),
+    ("c12ccccc1~[#7]~[#6]~[#6]~[#6]~[#7]~2", "benzodiazepine 1,5"),
+    ("O=C1NC(=[O,S])NC(=O)C1([#6])[#6]", "barbiturate thế 5,5"),
+    ("c1ccccc1[CH2][CH1]([CH3])[NX3;!$(N-C=O)]", "amphetamine"),
+    ("c1ccccc1C(=O)[CH1]([CH3])[NX3;!$(N-C=O)]", "cathinone"),
+    ("c1ccccc1[CH1]([OH1])[CH1]([CH3])[NX3;!$(N-C=O)]", "ephedrine, tiền chất"),
+    ("c1cc2CC3NCCC4(c2cc1)C3CCCC4", "morphinan"),
+    ("c1ccccc1C1(CCN(CC1))C(=O)O", "pethidine"),
+    ("c1ccc2c(c1)c(CC[NX3;H0,H1;!$(N-C=O)][CH3,CH2])c[nH]2", "tryptamine N-alkyl"),
+]
+_PAT_HUONG_THAN = None
+
+
+def ly_do_loai_tang2(smiles: str, tm_thuc_nghiem_c: Optional[float] = None, t_soi_c: Optional[float] = None) -> str:
+    """19/12/2026 (soát top 50 điện ly ba tầng, tác giả chọn lọc kho rồi chạy lại): lý do bỏ một chất TẦNG 2, chuỗi rỗng nếu giữ. Tầng 2 lấy
+    từ ChEBI, PubChem, COCONUT, LOTUS nên có cả thực thể không phải hoá chất bền: gốc tự do, carben, dạng enol, phân tử quá nhỏ (khí,
+    chất trung gian như methanimine, isocyanic acid), hỗn hợp hai chất trung tính. Chỉ áp cho tầng 2, tầng 1 và VietHerb giữ nguyên.
+    Luật: (1) SMILES đọc được; (2) không có electron độc thân (gốc tự do, carben); (3) chỉ C, H, N, O, S, P, halogen; (4) ít nhất 5
+    nguyên tử nặng, trừ chất có Tₘ thực nghiệm mà rắn ở 0 °C hoặc sôi từ 100 °C (thiourea, glycolonitrile giữ; khí, dung môi rất dễ bay
+    hơi bỏ), cộng danh sách loại tay LOAI_TAY_TANG2 cho chất có số liệu sai; (5) hai mảnh thì phải là một cation với một
+    anion tổng điện tích 0, hoặc muối hydrohalide viết trung hoà (`X.Cl`, như pyridoxine hydrochloride); (6) không có nhóm enol đơn (C=C–OH không liên
+    hợp với C=O, C=N, C=S hay C≡N; phenol là vòng thơm nên không khớp, ascorbic acid liên hợp nên giữ); (7) không có nhóm ynol (C≡C–OH, như 1-butyn-1-ol);
+    (8) v1.11, 20/12/2026: không có nhóm chức không bền hay phản ứng với cấu tử kia (NHOM_PHAN_UNG_TANG2: enamin và imin N–H, hemiaminal mạch hở,
+    vòng azo no, ynal, cyanohydrin, N–halogen, hydroperoxide và peroxide mạch hở, nitroso, azide, diazo, acyl halide, anhydride, ketene,
+    carbodiimide, isocyanate, aziridine), không có isothiocyanate cùng OH, SH hay NH. Endoperoxide vòng (artemisinin) và isothiocyanate
+    không có nhóm ái nhân (sulforaphane) giữ. (9) v1.12, 20/12/2026: không mang khung dược chất hướng thần hay tiền chất
+    (KHUNG_HUONG_THAN_TANG2)."""
+    from rdkit import Chem
+    from rdkit.Chem import Descriptors
+    m = Chem.MolFromSmiles(str(smiles))
+    if m is None:
+        return "SMILES không đọc được"
+    if Descriptors.NumRadicalElectrons(m) > 0:
+        return "gốc tự do hoặc carben"
+    la = sorted({a.GetSymbol() for a in m.GetAtoms()} - NGUYEN_TO_TANG2)
+    if la:
+        return "nguyên tố ngoài C, H, N, O, S, P, halogen (%s)" % ", ".join(la)
+    if str(smiles) in LOAI_TAY_TANG2:
+        return "loại tay: " + LOAI_TAY_TANG2[str(smiles)]
+    if m.GetNumHeavyAtoms() < SO_NGUYEN_TU_NANG_TOI_THIEU_TANG2:
+        if tm_thuc_nghiem_c is None:
+            return "dưới %d nguyên tử nặng, không có Tₘ thực nghiệm" % SO_NGUYEN_TU_NANG_TOI_THIEU_TANG2
+        if not (tm_thuc_nghiem_c >= 0 or (t_soi_c is not None and t_soi_c >= 100)):
+            return "dưới %d nguyên tử nặng, khí hoặc dễ bay hơi (Tₘ dưới 0 °C, sôi dưới 100 °C hay chưa rõ)" % SO_NGUYEN_TU_NANG_TOI_THIEU_TANG2
+    manh = Chem.GetMolFrags(m, asMols=True)
+    if len(manh) == 2:
+        dt = sorted(sum(a.GetFormalCharge() for a in f.GetAtoms()) for f in manh)
+        hx = any(f.GetNumHeavyAtoms() == 1 and f.GetAtomWithIdx(0).GetSymbol() in ("Cl", "Br", "I") for f in manh)
+        if not ((dt[0] < 0 < dt[1] and dt[0] + dt[1] == 0) or (hx and dt == [0, 0])):
+            return "hai mảnh không phải muối (hỗn hợp)"
+    if m.HasSubstructMatch(Chem.MolFromSmarts(_ENOL_DON)):
+        return "dạng enol"
+    if m.HasSubstructMatch(Chem.MolFromSmarts("[OX2H1][CX2]#[#6]")):
+        return "dạng ynol"
+    global _PAT_TANG2
+    if _PAT_TANG2 is None:
+        _PAT_TANG2 = [(Chem.MolFromSmarts(s), ly) for s, ly in NHOM_PHAN_UNG_TANG2]
+    for p, ly in _PAT_TANG2:
+        if m.HasSubstructMatch(p):
+            if ly.startswith("amin thơm") and m.HasSubstructMatch(Chem.MolFromSmarts(MIEN_TRU_AMIN_THOM)):
+                continue
+            return ly
+    if m.HasSubstructMatch(Chem.MolFromSmarts(_ITC)) and m.HasSubstructMatch(Chem.MolFromSmarts(_NUC)):
+        return "isothiocyanate kèm OH, SH hay NH (tự đóng vòng)"
+    if len(m.GetSubstructMatches(Chem.MolFromSmarts(_NITRO))) >= SO_NITRO_TOI_DA_TANG2:
+        return "từ %d nhóm nitro trở lên (nguy cơ chất nổ)" % SO_NITRO_TOI_DA_TANG2
+    global _PAT_HUONG_THAN
+    if _PAT_HUONG_THAN is None:
+        _PAT_HUONG_THAN = [(Chem.MolFromSmarts(s), ly) for s, ly in KHUNG_HUONG_THAN_TANG2]
+    for p, ly in _PAT_HUONG_THAN:
+        if m.HasSubstructMatch(p):
+            return "khung dược chất hướng thần hay tiền chất (%s)" % ly
+    return ""
+
+
+def _tm_ts_tang2(inchikey: str, inchikey14: str) -> Tuple[Optional[float], Optional[float]]:
+    """(Tₘ thực nghiệm °C hoặc None, nhiệt độ sôi °C hoặc None) cho luật chất nhỏ của tầng 2 (19/12/2026)."""
+    if GM.nguon_tm_chat(inchikey, inchikey14) != "thuc_nghiem":
+        return None, None
+    from src.training_v2 import khoi_tm_hm as TM
+    b = TM.bang_tm_hm()
+    v = b.get(inchikey) or b.get(inchikey14)
+    if not v or v[0] is None:
+        return None, None
+    global _T_SOI_TANG2
+    if _T_SOI_TANG2 is None:
+        _T_SOI_TANG2 = bang_t_soi()
+    ts = _T_SOI_TANG2.get(inchikey, _T_SOI_TANG2.get(inchikey14))
+    return float(v[0]) - 273.15, (None if ts is None else float(ts))
+
+
+_T_SOI_TANG2: Optional[Dict[str, float]] = None
+
+
+def _ten_doc_duoc(ten, ma_nguon, inchikey) -> str:
+    """Tên tầng 2 cho người đọc (19/12/2026): bỏ thẻ HTML của ChEBI (`1<em>H</em>-azirine`); không có tên thì lấy mã nguồn, rồi InChIKey."""
+    import re
+    t = "" if pd.isna(ten) else re.sub(r"<[^>]+>", "", str(ten)).strip()
+    if t and t.lower() != "nan":
+        if (re.search(r"[A-Z]{3}", t) and not re.search(r"[a-z]", t)
+                and not re.fullmatch(r"[A-Z]+[:\-]?\d[\w.\-]*", t)):   # v1.11: tên viết hoa toàn bộ (PROPIOLIC ACID); mã như CID:60966 giữ
+            t = t.lower()
+            t = re.sub(r"(?<![a-z])([nosp])(?=[,'\-])", lambda x: x.group(1).upper(), t)   # locant N-, O-, S-, P-: N,N-dimethyl
+            t = re.sub(r"(?<![a-z])([dl])(?=-[a-z(])", lambda x: x.group(1).upper(), t)   # D-, L-
+            t = re.sub(r"(?<=\d)h(?=[-,])", "H", t)                                      # 1H-, 2H-
+        return t
+    m = "" if pd.isna(ma_nguon) else str(ma_nguon).strip()
+    return m if m and m.lower() != "nan" else str(inchikey)
+
+
+def _them_kho_toan_cau(kho: pd.DataFrame) -> pd.DataFrame:
+    """Kho ba tầng (v1.9): thêm chất kho toàn cầu v2 chưa có trong kho (khoá `khoa` hay InChIKey14) làm TẦNG 2. Kho v2 đã qua luật NP-like,
+    MW ≤ 300, loại epoxide, hydrazine, chất vô cơ, đồng vị; ở đây bỏ thêm ion đứng một mình (như kho VietHerb), chất hơn hai mảnh và chất có
+    phân loại hài hoà H334 hay H317 (NP-like của dữ liệu học). Vai: chỉ chất mang điện làm HBA (như kho VietHerb), chất trung tính làm HBD.
+    CMR 1A/1B, nhiệt độ sôi áp sau (`them_cmr`, `them_t_soi`) như mọi chất."""
+    if not F_KHO_V2.exists():
+        raise RuntimeError("thiếu %s: chưa có kho toàn cầu v2 nên chưa dựng được kho ba tầng" % F_KHO_V2)
+    v = pd.read_csv(F_KHO_V2, usecols=["inchikey", "inchikey14", "ten", "ma_nguon", "canonical_smiles", "so_manh"], low_memory=False)
+    d = _dac_trung_kho_v2()
+    if not (v["inchikey"].astype(str).to_numpy() == d["inchikey"].to_numpy()).all():
+        raise RuntimeError("%s lệch thứ tự với %s: xoá tệp đặc trưng để dựng lại" % (F_DAC_TRUNG_V2.name, F_KHO_V2.name))
+    v = pd.concat([v.reset_index(drop=True), d.drop(columns="inchikey")], axis=1)
+    cam = bang_h334_h317()
+    giu = (v["so_manh"].fillna(1) <= 2) & ~v["ion_le"].astype(bool) & ~v["khoa"].isin(set(kho["khoa"])) \
+        & ~v["inchikey14"].isin(set(kho["inchikey14"])) & ~v["inchikey"].isin(cam) & ~v["inchikey14"].isin(cam) \
+        & ~v["inchikey14"].astype(str).str.slice(0, 14).isin(KHOA14_KIEM_SOAT_TANG2)
+    v = v[giu].drop_duplicates("khoa").reset_index(drop=True)
+    v = v[[ly_do_loai_tang2(s, *_tm_ts_tang2(a, b)) == "" for s, a, b in zip(v["canonical_smiles"], v["inchikey"], v["inchikey14"])]] \
+        .reset_index(drop=True)                                     # 19/12/2026: lọc chất không bền của tầng 2
+    md = v["mang_dien"].astype(bool)
+    ten = [_ten_doc_duoc(a, b, c) for a, b, c in zip(v["ten"], v["ma_nguon"], v["inchikey"])]
+    them = pd.DataFrame({"khoa": v["khoa"], "ten": ten, "smiles": v["canonical_smiles"].astype(str),
+                         "inchikey": v["inchikey"].astype(str), "so_nhom_cho_h": v["so_nhom_cho_h"].astype(int),
+                         "so_vi_tri_lk_h": v["so_vi_tri_lk_h"].astype(int), "inchikey14": v["inchikey14"].astype(str),
+                         "so_manh": v["so_manh"].fillna(1).astype(int), "mang_dien": md, "vai_hba": md, "nguon": "toan_cau",
+                         "nhanh_du_lieu": "", "so_loai_cay_vn": 0, "cay_vn": "", "ho_thuc_vat": "",
+                         "co_tm": [MA._co_tm(a, b) for a, b in zip(v["inchikey"], v["inchikey14"])],
+                         "tm_du_doan": [GM.nguon_tm_chat(a, b) == "du_doan" for a, b in zip(v["inchikey"], v["inchikey14"])],
+                         "tang": TANG_TOAN_CAU})
+    return pd.concat([kho, them], ignore_index=True).sort_values("khoa").reset_index(drop=True)
+
+
+def bang_tang1_mo_rong() -> pd.DataFrame:
+    """Bảng TANG1_MO_RONG.csv (v1.12); thiếu tệp thì RuntimeError, không chạy kho ba tầng thiếu tầng 1 mở rộng."""
+    if not F_TANG1_MO_RONG.exists():
+        raise RuntimeError("thiếu %s: chạy src/training_v2/dung_tang1_mo_rong.py --ghi" % F_TANG1_MO_RONG)
+    return pd.read_csv(F_TANG1_MO_RONG, dtype={"khoa": str, "inchikey": str, "inchikey14": str})
+
+
+def _mo_rong_tang1(kho: pd.DataFrame) -> pd.DataFrame:
+    """v1.12: chất của TANG1_MO_RONG.csv lên tầng 1. Chất đã có trong kho (khoá `khoa`) đổi tầng, giữ mọi cột khác; chất chưa có thì
+    thêm dòng như chất tầng 2 (vai HBA chỉ khi mang điện), nguồn `tang1_mo_rong`. Nguồn gốc tầng 1 ghi ở cột `nguon_tang1`."""
+    b = bang_tang1_mo_rong()
+    if not GM.F_TM_DU_DOAN_TANG1.exists():          # thiếu thì chất mới mất Tₘ dự đoán và rơi khỏi mọi cặp mà không báo (review 20/12)
+        raise RuntimeError("thiếu %s: chạy src/training_v2/dung_tang1_mo_rong.py --ghi" % GM.F_TM_DU_DOAN_TANG1)
+    kho = kho.copy()
+    kho["nguon_tang1"] = np.where(kho["tang"] == TANG_DU_LIEU, "du_lieu", "")
+    co = kho["khoa"].isin(set(b["khoa"]))
+    nguon = dict(zip(b["khoa"], b["nguon"].astype(str)))
+    kho.loc[co, "tang"] = TANG_DU_LIEU
+    kho.loc[co, "nguon_tang1"] = kho.loc[co, "khoa"].map(nguon)
+    moi = b[~b["khoa"].isin(set(kho["khoa"]))]
+    if len(moi):
+        md = moi["mang_dien"].astype(str).str.lower().eq("true").to_numpy()
+        them = pd.DataFrame({"khoa": moi["khoa"], "ten": moi["ten"].astype(str), "smiles": moi["smiles"].astype(str),
+                             "inchikey": moi["inchikey"], "so_nhom_cho_h": moi["so_nhom_cho_h"].astype(int),
+                             "so_vi_tri_lk_h": moi["so_vi_tri_lk_h"].astype(int), "inchikey14": moi["inchikey14"],
+                             "so_manh": moi["so_manh"].fillna(1).astype(int), "mang_dien": md, "vai_hba": md,
+                             "nguon": "tang1_mo_rong", "nhanh_du_lieu": "", "so_loai_cay_vn": 0, "cay_vn": "", "ho_thuc_vat": "",
+                             "co_tm": [MA._co_tm(a, c) for a, c in zip(moi["inchikey"], moi["inchikey14"])],
+                             "tm_du_doan": [GM.nguon_tm_chat(a, c) == "du_doan" for a, c in zip(moi["inchikey"], moi["inchikey14"])],
+                             "tang": TANG_DU_LIEU, "nguon_tang1": moi["nguon"].astype(str)})
+        kho = pd.concat([kho, them], ignore_index=True)
+    return kho.sort_values("khoa").reset_index(drop=True)
+
+
+def bang_h334_h317() -> set:
+    """Tập InChIKey (đầy đủ và 14) của chất có phân loại hài hoà H334 hay H317 trong GHS_HANG_LOAT.csv; rỗng nếu chưa có tệp."""
+    if not F_GHS_HL.exists():
+        return set()
+    b = pd.read_csv(F_GHS_HL)
+    b = b[b["h334_h317_hai_hoa"].astype(str).str.lower() == "true"]
+    return set(b["inchikey"].astype(str)) | set(b["inchikey14"].astype(str))
+
+
 def bang_t_soi() -> Dict[str, float]:
-    """{InChIKey đầy đủ hoặc InChIKey14: nhiệt độ sôi °C} từ F_T_SOI; rỗng nếu chưa có tệp."""
+    """{InChIKey đầy đủ hoặc InChIKey14: nhiệt độ sôi °C} từ F_T_SOI; rỗng nếu chưa có tệp. Kho ba tầng (v1.9) bổ sung số của F_T_SOI_V2
+    cho chất chưa có trong F_T_SOI (F_T_SOI đã soát tay nên đứng trước)."""
     if not F_T_SOI.exists():
         return {}
     b = pd.read_csv(F_T_SOI)
@@ -242,6 +600,20 @@ def bang_t_soi() -> Dict[str, float]:
         if pd.notna(v):
             ra[str(r["inchikey"])] = float(v)
             ra.setdefault(str(r["inchikey14"]), float(v))
+    if GM.che_do_kho() == "ba_tang":
+        if not F_T_SOI_V2.exists():
+            raise RuntimeError("thiếu %s: chưa dựng bảng nhiệt độ sôi của kho toàn cầu v2" % F_T_SOI_V2)
+        c = pd.read_csv(F_T_SOI_V2, usecols=["inchikey", "inchikey14", "t_soi_C"])
+        c = c[c["t_soi_C"].notna()]
+        for ik, k14, t in zip(c["inchikey"].astype(str), c["inchikey14"].astype(str), c["t_soi_C"].astype(float)):
+            if ik not in ra:
+                ra[ik] = t
+            ra.setdefault(k14, t)
+        if DUNG_TANG1_MO_RONG:                        # v1.12: T sôi của chất tầng 1 mới (cùng bộ tra trang PubChem như kho v2)
+            c = bang_tang1_mo_rong()
+            c = c[pd.to_numeric(c["t_soi_C"], errors="coerce").notna()]
+            for ik, t in zip(c["inchikey"].astype(str), c["t_soi_C"].astype(float)):
+                ra.setdefault(ik, t)
     return ra
 
 
@@ -279,6 +651,18 @@ def bang_cmr() -> Dict[str, str]:
     for _, r in b[b["cmr_1ab"].astype(str).str.lower() == "true"].iterrows():
         ra[str(r["inchikey"])] = str(r["cmr_hai_hoa"])
         ra.setdefault(str(r["inchikey14"]), str(r["cmr_hai_hoa"]))
+    if GM.che_do_kho() == "ba_tang":                  # 17/12/2026 (v1.9): bảng tải hàng loạt của kho toàn cầu, bổ sung cho GHS_KHO
+        if not F_GHS_HL.exists():
+            raise RuntimeError("thiếu %s: chưa dựng bảng GHS hàng loạt của kho toàn cầu v2" % F_GHS_HL)
+        h = pd.read_csv(F_GHS_HL)
+        for _, r in h[h["cmr_1ab"].astype(str).str.lower() == "true"].iterrows():
+            ra.setdefault(str(r["inchikey"]), str(r["cmr_hai_hoa"]))
+            ra.setdefault(str(r["inchikey14"]), str(r["cmr_hai_hoa"]))
+        if DUNG_TANG1_MO_RONG:                        # v1.12: GHS của chất tầng 1 mới lấy từ bảng hàng loạt GHS_CANH_BAO lúc dựng tệp
+            c = bang_tang1_mo_rong()
+            for ik, ma in zip(c.loc[c["cmr_1ab"].astype(str).str.lower() == "true", "inchikey"].astype(str),
+                              c.loc[c["cmr_1ab"].astype(str).str.lower() == "true", "cmr_hai_hoa"].astype(str)):
+                ra.setdefault(ik, ma)
     return ra
 
 
@@ -288,6 +672,26 @@ def them_cmr(kho: pd.DataFrame) -> None:
     ma = [b.get(str(ik), b.get(str(ik14), "")) for ik, ik14 in zip(kho["inchikey"], kho["inchikey14"])]
     kho["ma_cmr"] = ma
     kho["cmr_1ab"] = pd.Series([bool(m) for m in ma], index=kho.index, dtype=bool)
+
+
+def can_ghs_du(kho: pd.DataFrame) -> None:
+    """Mọi chất có Tₘ (đo hay dự đoán) của kho phải có dòng trong GHS_KHO.csv (16/12/2026, soát F1): chất chưa tra GHS không được coi là
+    "không CMR". Thiếu thì RuntimeError kèm lệnh tra; luật CMR 13/10/2026 giữ nguyên."""
+    if not F_GHS.exists():
+        can_bang_ghs()
+    da_tra = set(pd.read_csv(F_GHS, usecols=["inchikey"])["inchikey"].astype(str))
+    can = kho["co_tm"].astype(bool)
+    if "tang" in kho.columns:                         # v1.9: tầng 2 (kho toàn cầu) đã được bảng GHS hàng loạt phủ trọn, vắng bảng = chưa có phân loại hài hoà
+        can &= kho["tang"] != TANG_TOAN_CAU
+        if GM.che_do_kho() == "ba_tang":              # chất tầng 1, 3 có trong kho v2 cũng nằm trong phạm vi bảng hàng loạt (toàn PubChem)
+            v2 = set(pd.read_csv(F_KHO_V2, usecols=["inchikey"])["inchikey"].astype(str))
+            can &= ~kho["inchikey"].astype(str).isin(v2)
+            if DUNG_TANG1_MO_RONG:                    # v1.12: chất tầng 1 mới đã tra GHS hàng loạt lúc dựng TANG1_MO_RONG.csv
+                can &= ~kho["inchikey"].astype(str).isin(set(bang_tang1_mo_rong()["inchikey"].astype(str)))
+    thieu = sorted(set(kho.loc[can, "inchikey"].astype(str)) - da_tra)
+    if thieu:
+        raise RuntimeError("%d chất có Tₘ của kho chưa tra GHS (%s): chạy src/training_v2/tra_ghs_cmr_kho.py --ghi rồi chạy lại; không "
+                           "coi chất chưa tra là không CMR (luật CMR 13/10/2026)" % (len(thieu), ", ".join(thieu[:3])))
 
 
 def can_bang_ghs() -> None:
@@ -307,8 +711,19 @@ def dung_cap(kho: pd.DataFrame, trung_tinh_doi: bool = False) -> pd.DataFrame:
     hba = kho.index[kho["vai_hba"] & kho["mang_dien"] & ~kho["cmr_1ab"]].to_numpy()   # 13/10/2026: bỏ chất CMR hài hoà 1A/1B
     hbd = kho.index[~kho["mang_dien"] & (kho["so_nhom_cho_h"] >= 1)   # HBD phải có nhóm cho H (hexane, terpen hydrocarbon: không)
                     & ~kho["de_bay_hoi"] & ~kho["cmr_1ab"]].to_numpy()  # 12/10/2026: bỏ chất sôi dưới 150 °C; 13/10: bỏ CMR 1A/1B
-    a, b = np.meshgrid(hba, hbd, indexing="ij")
-    cap = pd.DataFrame({"i_hba": a.ravel(), "i_hbd": b.ravel()})
+    if GM.che_do_kho() == "ba_tang":
+        # v1.9, kho ba tầng: chỉ cặp có ít nhất một chất tầng 1, hoặc cả hai chất VietHerb (tầng 3). Dựng từng khối để không phải giữ cả
+        # tích Descartes 989 × 92.000 chất (91 triệu cặp).
+        t = kho["tang"].to_numpy()
+        khoi = []
+        for x, y in ((hba[t[hba] == TANG_DU_LIEU], hbd), (hba, hbd[t[hbd] == TANG_DU_LIEU]),
+                     (hba[t[hba] == TANG_VIETHERB], hbd[t[hbd] == TANG_VIETHERB])):
+            a, b = np.meshgrid(x, y, indexing="ij")
+            khoi.append(pd.DataFrame({"i_hba": a.ravel(), "i_hbd": b.ravel()}))
+        cap = pd.concat(khoi, ignore_index=True)
+    else:
+        a, b = np.meshgrid(hba, hbd, indexing="ij")
+        cap = pd.DataFrame({"i_hba": a.ravel(), "i_hbd": b.ravel()})
     if trung_tinh_doi:
         tt = kho.index[~kho["mang_dien"] & (kho["so_nhom_cho_h"] >= 1) & ~kho["de_bay_hoi"] & ~kho["cmr_1ab"]].to_numpy()
         a2, b2 = np.meshgrid(tt, tt, indexing="ij")
@@ -372,7 +787,7 @@ def _ma_phu_khop(cu: dict, nay: dict) -> bool:
     return True
 
 
-def van_tay(kho: pd.DataFrame, tham_so: dict, nhanh_dung: List[str]) -> dict:
+def _mo_hinh_hien_hanh(nhanh_dung: List[str]) -> dict:
     kh = json.loads(GM.F_CAU_HINH.read_text(encoding="utf-8"))
     mh = {}
     for n in nhanh_dung:
@@ -382,6 +797,11 @@ def van_tay(kho: pd.DataFrame, tham_so: dict, nhanh_dung: List[str]) -> dict:
             kk = json.loads((GOC_DES / v["thu_muc"] / "ke_khai.json").read_text(encoding="utf-8"))
             tv.append([v["thuat_toan"], v["nen"], v["peoe"], kk.get("bam_mo_hinh"), kk.get("bam_du_lieu")])
         mh[n] = {"ten": g.get("ten"), "tam": bool(g.get("tam")), "thanh_vien": tv}
+    return mh
+
+
+def van_tay(kho: pd.DataFrame, tham_so: dict, nhanh_dung: List[str]) -> dict:
+    mh = _mo_hinh_hien_hanh(nhanh_dung)
     vt = {"phien_ban": PHIEN_BAN, "ma": _bam_tep(Path(__file__)), "mo_hinh": mh, "mien": _bam_tep(MA.F_HIEU_CHINH),
           "tm_ung_vien": _bam_tep(GM.F_TM_UV),           # 06/10: Tm ứng viên (soát tay) đổi thì Tₑ dự đoán đổi -> vân tay đổi
           # 12/10/2026 chiều: luật chất dễ bay hơi vào vân tay qua cột de_bay_hoi của băm kho (dưới), KHÔNG băm cả tệp nhiệt độ sôi: kết quả
@@ -391,12 +811,39 @@ def van_tay(kho: pd.DataFrame, tham_so: dict, nhanh_dung: List[str]) -> dict:
           "ma_phu": _ma_phu(),                                                             # 12/10: miền, thứ tự cấu tử
           "kho": hashlib.sha256(pd.util.hash_pandas_object(kho[["khoa", "smiles", "vai_hba", "de_bay_hoi", "cmr_1ab"]], index=False).values
                                 .tobytes()).hexdigest()[:16],
-          "tham_so": tham_so}
-    vt["bam"] = hashlib.sha256(json.dumps(vt, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+          "tham_so": tham_so,
+          # 17/12/2026 (v1.9): kho của lượt; kho ba tầng thêm băm ba tệp dữ liệu của chất toàn cầu (kho v2, nhiệt độ sôi, GHS hàng loạt)
+          "che_do_kho": GM.che_do_kho(),
+          "kho_ba_tang": ({"kho_v2": _bam_tep(F_KHO_V2), "t_soi_v2": _bam_tep(F_T_SOI_V2), "ghs_hang_loat": _bam_tep(F_GHS_HL),
+                           "tang1_mo_rong": _bam_tep(F_TANG1_MO_RONG) if DUNG_TANG1_MO_RONG else "khong_dung"}
+                          if GM.che_do_kho() == "ba_tang" else "khong_dung"),
+          # 16/12/2026: nguồn Tₘ và hai tệp của Tₘ dự đoán vào vân tay, lượt hai chế độ không lẫn nhau
+          **_van_tay_tm_hien_hanh()}
+    vt["bam"] =hashlib.sha256(json.dumps(vt, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
     return vt
 
 
 # ───────────────────────────── dự đoán theo lô ─────────────────────────────
+class _TenSmiles:
+    """Tra (smiles, ten) theo chỉ số dòng của kho bằng mảng numpy (17/12/2026, v1.9): `kho.iloc[i]` dựng cả dòng 20 cột, chiếm 20 % thời gian
+    dựng bảng dự đoán trên kho 90 nghìn chất. Kết quả đúng như `_he(kho.iloc[i], …)` vì `_he` chỉ đọc hai khoá này."""
+    _nho: dict = {}
+
+    def __new__(cls, kho: pd.DataFrame):
+        k = id(kho)
+        m = cls._nho.get(k)
+        if m is None or m[0] is not kho or m[1] != len(kho):
+            o = super().__new__(cls)
+            o.smiles, o.ten = kho["smiles"].to_numpy(), kho["ten"].to_numpy()
+            cls._nho = {k: (kho, len(kho), o)}
+            return o
+        return m[2]
+
+    def __getitem__(self, i) -> dict:
+        i = int(i)
+        return {"smiles": self.smiles[i], "ten": self.ten[i]}
+
+
 def _he(a: dict, b: dict, x1: float, T: float, P: Optional[float] = None) -> dict:
     return {"smiles": [a["smiles"], b["smiles"]], "ten": [a["ten"], b["ten"]], "x": [x1, 1.0 - x1], "T": T, "P": P}
 
@@ -486,14 +933,18 @@ class Mien:
             if not gap and sim < nguong:
                 can.append("%s lạ với dữ liệu học (Tanimoto lớn nhất %.2f, dưới ngưỡng %.1f)"
                            % (self.kho.at[i, "ten"], sim, nguong))
+        ra = {}
         if nhanh == "te":       # 08/10/2026: thiếu Tm → NGOÀI MIỀN, đúng luật mien_ap_dung.kiem (đã duyệt, HAN_CHE C8)
             thieu = [self.kho.at[i, "ten"] for i in (ia, ib) if not self.kho.at[i, "co_tm"]]
             if thieu:
                 ngoai.append(MA.LY_DO_THIEU_TM + ", ".join(thieu))
+            # 16/12/2026: loại Tₘ của cặp, đúng mien_ap_dung.thong_tin_tm_du_doan
+            du = [self.kho.at[i, "ten"] for i in (ia, ib) if bool(self.kho.at[i, "tm_du_doan"])]
+            ra = {"cau_tu_tm_du_doan": du, "so_cau_tu_tm_du_doan": len(du), "loai_tm": BT.loai_tm(len(du))}
         do_giong = min(sims)
         muc = "ngoai_mien" if ngoai else ("can_than" if can else "trong_mien")
         return {"muc": muc, "ly_do": ngoai + can, "do_giong_he": round(do_giong, 3),
-                "q90_thang_hoc": MA.q90_theo_do_giong(nhanh, do_giong)}
+                "q90_thang_hoc": MA.q90_theo_do_giong(nhanh, do_giong), **ra}
 
 
 _THU_TU_MUC = {"trong_mien": 0, "can_than": 1, "ngoai_mien": 2}
@@ -509,7 +960,8 @@ I_UNG_VIEN_THO = [X_THO.index(a / (a + b)) for a, b in TI_LE_UNG_VIEN]   # 1:1 �
 
 def te_tho(kho: pd.DataFrame, cap: pd.DataFrame) -> np.ndarray:
     """Ma trận T hoá lỏng (K) trên 11 tỉ lệ thô, mỗi hàng một cặp. Cột I_UNG_VIEN_THO = T tại 1:1, 1:2, 1:3, 1:4."""
-    ds = [_he(kho.iloc[a], kho.iloc[b], x, T_TE) for a, b in zip(cap["i_hba"], cap["i_hbd"]) for x in X_THO]
+    L = _TenSmiles(kho)
+    ds = [_he(L[a], L[b], x, T_TE) for a, b in zip(cap["i_hba"], cap["i_hbd"]) for x in X_THO]
     y, _, _ = du_doan_lo("te", ds)
     return y.reshape(len(cap), len(X_THO))
 
@@ -518,7 +970,8 @@ def te_tinh(kho: pd.DataFrame, cap: pd.DataFrame):
     """Đúng cách của tinh_chat._nhanh_te (không có tỉ lệ hỏi): T_eu, x_eu, T hoá lỏng tại tỉ lệ ứng viên, đường thô."""
     from src.modeling_core.suy_diem_eutectic import suy_eutectic
     xs = list(X_LUOI) + X_NGUYEN
-    ds = [_he(kho.iloc[a], kho.iloc[b], x, T_TE) for a, b in zip(cap["i_hba"], cap["i_hbd"]) for x in xs]
+    L = _TenSmiles(kho)
+    ds = [_he(L[a], L[b], x, T_TE) for a, b in zip(cap["i_hba"], cap["i_hbd"]) for x in xs]
     y, _, meta = du_doan_lo("te", ds)
     Y = y.reshape(len(cap), len(xs))
     n = len(X_LUOI)
@@ -551,6 +1004,100 @@ def trang_thai(T_dung: float, t_long: float, bien: float) -> str:
     return "co_the_ran"
 
 
+_BIEN_CAP: Dict[tuple, float] = {}
+_CO_DH_CHAT: Dict[str, bool] = {}        # 16/12/2026 (soát F5): InChIKey chất mang Tₘ dự đoán → có ΔHfus trong bảng Tₘ hay không
+
+# Khoá vân tay phải trùng hiện hành thì mới xếp hạng lại một lượt đã chạy (soát F2: thêm nguồn Tₘ và băm hai tệp Tₘ dự đoán).
+KHOA_VAN_TAY_XEP_LAI = ("kho", "mo_hinh", "mien", "ma_phu", "tm_ung_vien", "nguon_tm", "tm_du_doan", "bien_tm_du_doan")
+
+
+def _van_tay_tm_hien_hanh() -> dict:
+    co = GM.nguon_tm() == "co_du_doan"
+    return {"nguon_tm": GM.nguon_tm(), "tm_du_doan": _bam_tep(GM.f_tm_du_doan()) if co else "khong_dung",
+            "tm_du_doan_tang1": (_bam_tep(GM.F_TM_DU_DOAN_TANG1) if co and GM.che_do_kho() == "ba_tang"
+                                 and GM.F_TM_DU_DOAN_TANG1.exists() else "khong_dung"),
+            "bien_tm_du_doan": _bam_tep(BT.F_BIEN) if co else "khong_dung"}
+
+
+def _van_tay_tm_khop(vt: dict) -> bool:
+    """Lượt đã chạy dùng đúng nguồn Tₘ và đúng hai tệp Tₘ dự đoán, tệp biên của tiến trình này (soát F2, 16/12/2026)."""
+    return isinstance(vt, dict) and all(vt.get(k) == v for k, v in _van_tay_tm_hien_hanh().items())
+
+
+def so_tm_du_doan_cap(kho, ia: int, ib: int) -> int:
+    """Số cấu tử của cặp mang Tₘ dự đoán (16/12/2026)."""
+    return int(bool(kho.at[ia, "tm_du_doan"])) + int(bool(kho.at[ib, "tm_du_doan"]))
+
+
+def loai_tm_cap(kho, ia: int, ib: int) -> str:
+    return BT.loai_tm(so_tm_du_doan_cap(kho, ia, ib))
+
+
+def bien_cap(kho, ia: int, ib: int) -> float:
+    """Biên lỏng (K) của cặp, đúng tinh_chat.bien_te_k: 0 cấu tử Tₘ dự đoán thì biên hiện hành, 1 thì theo ΔHfus thật của chất đó có
+    hay không, 2 thì biên mỗi cấu tử (THIET_KE.md mục 5.4). Nhớ đệm theo cặp InChIKey."""
+    from nades_agent.tinh_chat import bien_te_k
+    du = [i for i in (ia, ib) if bool(kho.at[i, "tm_du_doan"])]
+    k = (len(du), str(kho.at[du[0], "inchikey"]) if len(du) == 1 else "")
+    if k not in _BIEN_CAP:
+        _BIEN_CAP[k] = bien_te_k(len(du), co_dh_cap(kho, ia, ib))
+    return _BIEN_CAP[k]
+
+
+def co_dh_cap(kho, ia: int, ib: int) -> bool:
+    """Đúng MỘT cấu tử mang Tₘ dự đoán và cấu tử đó có ΔHfus trong bảng Tₘ (chọn biên mot_cau_tu_co_dh)."""
+    du = [i for i in (ia, ib) if bool(kho.at[i, "tm_du_doan"])]
+    return len(du) == 1 and _co_dh_chat(kho, du[0])
+
+
+def _noi_cap_vec(kho, ia, ib) -> np.ndarray:
+    """Phần nới (K) của nhiều cặp một lượt, bằng vectơ (soát F5, 16/12/2026): 0 khi không cấu tử nào mang Tₘ dự đoán, biên một cấu tử
+    (theo ΔHfus của chất đó) khi một, biên mỗi cấu tử khi hai. Đúng bien_cap từng cặp."""
+    from nades_agent.tinh_chat import bien_te_k
+    if not kho.index.equals(pd.RangeIndex(len(kho))):
+        raise ValueError("_noi_cap_vec cần kho đánh chỉ số 0..n-1 (chỉ số nhãn trùng vị trí)")
+    ia, ib = np.asarray(ia, dtype=int), np.asarray(ib, dtype=int)
+    td = kho["tm_du_doan"].astype(bool).to_numpy()
+    b1 = np.zeros(len(kho))
+    for i in np.flatnonzero(td):
+        b1[i] = bien_te_k(1, _co_dh_chat(kho, int(i)))
+    ta, tb = td[ia], td[ib]
+    ra = np.zeros(len(ia))
+    mot = ta ^ tb
+    ra[mot] = np.where(ta[mot], b1[ia[mot]], b1[ib[mot]])
+    hai = ta & tb
+    if hai.any():
+        ra[hai] = bien_te_k(2, False)
+    return ra
+
+
+def _co_dh_chat(kho, i: int) -> bool:
+    """Chất i (mang Tₘ dự đoán) có ΔHfus trong bảng Tₘ hay không, nhớ đệm theo InChIKey."""
+    from nades_agent.tinh_chat import _tm_hm
+    ik = str(kho.at[i, "inchikey"])
+    if ik not in _CO_DH_CHAT:
+        _CO_DH_CHAT[ik] = _tm_hm(kho.loc[i].to_dict())[1] is not None
+    return _CO_DH_CHAT[ik]
+
+
+def _bien_tm_du_doan_ts():
+    """Ba biên lỏng của cặp dùng Tₘ dự đoán, ghi vào tham số lượt (16/12/2026). Chế độ thuc_nghiem thì "khong_dung"."""
+    if GM.nguon_tm() != "co_du_doan":
+        return "khong_dung"
+    if BT.chon(1, True) is None:
+        raise FileNotFoundError("thiếu %s: chưa có biên cho cặp dùng Tₘ dự đoán" % BT.F_BIEN)
+    return {"mot_cau_tu_co_dh": BT.chon(1, True)["bien_K"], "mot_cau_tu_khong_dh": BT.chon(1, False)["bien_K"],
+            "moi_cau_tu": BT.chon(2, False)["bien_K"]}
+
+
+def _cot_tm_cap(kho, ia: int, ib: int) -> dict:
+    """Cột loại Tₘ, biên lỏng của cặp cho bảng ứng viên (16/12/2026, "Gộp một bảng, có ký hiệu")."""
+    so = so_tm_du_doan_cap(kho, ia, ib)
+    return {"tang_hba": int(kho.at[ia, "tang"]), "tang_hbd": int(kho.at[ib, "tang"]),     # 17/12/2026 (v1.9): tầng kho của hai cấu tử
+            "loai_tm": BT.loai_tm(so), "bien_te_K": round(bien_cap(kho, ia, ib), 6),
+            "r2_thuc_dung_tm": (round(float(BT.chon(so, co_dh_cap(kho, ia, ib))["r2_thuc_dung"]), 6) if so else None)}
+
+
 def _nhan_ti_le(x1: float) -> str:
     for a_, b_ in TI_LE_UNG_VIEN:
         if abs(x1 - a_ / (a_ + b_)) < 1e-9:
@@ -578,11 +1125,12 @@ def _danh_gia(kho, mien, da_do, cac: List[tuple], huong: str, T_dung: float, eta
     long_ = [c for c in cac if trang_thai(T_dung, c[3], bien) == "long"]
     if not long_:
         return []
-    eta, _, meta_eta = du_doan_lo("visc", [_he(kho.iloc[c[0]], kho.iloc[c[1]], c[2], T_dung) for c in long_])
+    L = _TenSmiles(kho)
+    eta, _, meta_eta = du_doan_lo("visc", [_he(L[c[0]], L[c[1]], c[2], T_dung) for c in long_])
     qua = [(c, e) for c, e in zip(long_, eta) if e <= eta_max]
     if not qua:
         return []
-    ds = [_he(kho.iloc[c[0]], kho.iloc[c[1]], c[2], T_dung, P_bar if huong == "co2" else None) for c, _ in qua]
+    ds = [_he(L[c[0]], L[c[1]], c[2], T_dung, P_bar if huong == "co2" else None) for c, _ in qua]
     muc, muc_hoc, meta_muc = du_doan_lo(nhanh_muc, ds)
     muc_ben = du_doan_lo(nhanh_muc, [dict(h, P=P_DOI_CHIEU) for h in ds])[0] if huong == "co2" else [None] * len(qua)
     ra = []
@@ -604,7 +1152,8 @@ def _danh_gia(kho, mien, da_do, cac: List[tuple], huong: str, T_dung: float, eta
                    "ly_do_mien": " | ".join(sorted({x for n in mi for x in mi[n]["ly_do"]})),
                    "do_giong_he": min(mi[n]["do_giong_he"] for n in mi),
                    "cap_da_co_so_do": frozenset((kho.at[ia, "khoa"], kho.at[ib, "khoa"])) in da_do,
-                   "mo_hinh_tam": bool((meta_te or {}).get("tam") or meta_eta["tam"] or meta_muc["tam"])})
+                   "mo_hinh_tam": bool((meta_te or {}).get("tam") or meta_eta["tam"] or meta_muc["tam"]),
+                   **_cot_tm_cap(kho, ia, ib)})
     return ra
 
 
@@ -631,6 +1180,7 @@ def chay(huong: str = "dien_ly", T_dung: Optional[float] = None, eta_max: float 
     bien = bien_te_k()
     t0 = time.time()
     kho = dung_kho()
+    can_ghs_du(kho)                      # 16/12/2026 (soát F1)
     cap_all = dung_cap(kho, trung_tinh_doi)
     cap = cap_all
     if gioi_han_cap and gioi_han_cap < len(cap_all):
@@ -640,7 +1190,8 @@ def chay(huong: str = "dien_ly", T_dung: Optional[float] = None, eta_max: float 
     tham_so = {"huong": huong, "T_dung": T_dung, "eta_luu": eta_luu, "P_bar": P_bar if huong == "co2" else None,
                "trung_tinh_doi": trung_tinh_doi, "gioi_han_cap": gioi_han_cap, "hat_giong_mau": hat_giong_mau,
                "nguong_tho_K": NGUONG_THO_K, "bien_te_K": bien, "top_k_eutectic": top_k_eutectic, "chi_cap_du_tm": True,
-               "manh": manh}                                   # 11/10/2026 (soát lượt 8): tên mảnh theo chỉ số đầu → manh phải vào vân tay
+               "bien_tm_du_doan_K": _bien_tm_du_doan_ts(),
+               "manh": manh}                                 # 11/10/2026 (soát lượt 8): tên mảnh theo chỉ số đầu → manh phải vào vân tay
     vt = van_tay(kho, tham_so, ["te", "visc", nhanh_muc])
     thu_muc = THU_MUC_KQ / ("%s_%.0fK_%s" % (huong, T_dung, vt["bam"]))
     (thu_muc / "manh").mkdir(parents=True, exist_ok=True)
@@ -896,7 +1447,8 @@ def _xep_hang(kho, tat_ca, thu_muc, vt, huong, ten_muc, don_vi_muc, T_dung, eta_
     # 19/10/2026: cột kho và long_o_298K gắn vào từng (cặp, tỉ lệ) TRƯỚC khi xếp hạng, vì danh sách theo họ nay nằm trong vòng xếp lại;
     #   thứ tự cột của bảng xuất giữ như trước (`_sap_cot`)
     cot_goc = list(tat_ca.columns)
-    for cot in ("so_loai_cay_vn", "ho_thuc_vat", "nguon", "nhanh_du_lieu", "smiles", "co_tm", "ho_hoa_hoc"):
+    for cot in ("so_loai_cay_vn", "ho_thuc_vat", "nguon", "nhanh_du_lieu", "smiles", "co_tm", "ho_hoa_hoc",
+                "tm_du_doan"):                                   # 16/12/2026: tm_du_doan_hba, tm_du_doan_hbd
         for vai in ("hba", "hbd"):
             for d in (trong_dong, ngoai):
                 if len(d):
@@ -994,11 +1546,15 @@ def _tach_loai_co(vi_pham: List[str]):
 def _kiem_mot_thu_tu(ca: dict, cb: dict, x1: float, T_dung: float, huong: str, P_bar: float):
     """Đường lỏng (giới hạn tập hợp, vượt Tm) + η và mục tiêu theo T (+ CO₂ theo P) cho MỘT thứ tự vai (ca là cấu tử 1).
     Trả (loại, cờ) theo `_tach_loai_co`."""
-    from nades_agent.tinh_chat import _tm_hm
+    from nades_agent.tinh_chat import _tm_hm, bien_te_k
     t_luoi = du_doan_lo("te", [_he(ca, cb, x, T_TE) for x in X_LUOI])[0]
     tm = [_tm_hm(c) for c in (ca, cb)]
-    vp = list(VL.duong_long(X_LUOI, t_luoi, [v[0] for v in tm], [v[1] for v in tm],
-                            [int(ca["so_manh"]), int(cb["so_manh"])])["vi_pham"])
+    # 16/12/2026 (THIET_KE.md mục 5.4b): cặp có cấu tử mang Tₘ dự đoán nới phép "vượt Tm cao nhất" thêm đúng biên lỏng của cặp
+    du = [c for c in (ca, cb) if bool(c.get("tm_du_doan"))]
+    noi = bien_te_k(len(du), len(du) == 1 and _tm_hm(du[0])[1] is not None) if du else 0.0
+    dl = VL.duong_long(X_LUOI, t_luoi, [v[0] for v in tm], [v[1] for v in tm], [int(ca["so_manh"]), int(cb["so_manh"])], noi_K=noi)
+    vp = list(dl["vi_pham"])
+    co_noi = list(dl.get("co_trong_bien_tm_du_doan", []))
     for n in ("visc", HUONG[huong][0]):
         ref = DH.tham_chieu(n)
         P = P_bar if n == "co2" else None
@@ -1012,7 +1568,8 @@ def _kiem_mot_thu_tu(ca: dict, cb: dict, x1: float, T_dung: float, huong: str, P
                              P_bar, ref["pressure_bar"].min(), ref["pressure_bar"].max())
         if kq.get("kiem") and not kq.get("dat"):
             vp.append("%s ở các đoạn %s bar" % (kq["quy_luat"], kq["doan_vi_pham"]))
-    return _tach_loai_co(vp)
+    loai, co = _tach_loai_co(vp)
+    return loai, co + co_noi
 
 
 def _kiem_vat_ly(kho, r, T_dung, huong, P_bar):
@@ -1132,9 +1689,10 @@ def t_long_ly_tuong(tm_a, hm_a, tm_b, hm_b, x_a):
     return np.where((x_a > 0) & (x_a < 1) & np.isfinite(t), t, np.nan)
 
 
-def lech_duoi_ly_tuong(t_du_doan, t_ly_tuong) -> bool:
-    """True khi nhiệt độ hoá lỏng dự đoán thấp hơn đường lỏng lý tưởng quá NGUONG_DUOI_LY_TUONG_K (G15). Thiếu số lý tưởng thì False."""
-    return bool(np.isfinite(t_ly_tuong) and float(t_du_doan) < float(t_ly_tuong) - NGUONG_DUOI_LY_TUONG_K)
+def lech_duoi_ly_tuong(t_du_doan, t_ly_tuong, noi_K: float = 0.0) -> bool:
+    """True khi nhiệt độ hoá lỏng dự đoán thấp hơn đường lỏng lý tưởng quá NGUONG_DUOI_LY_TUONG_K (G15). Thiếu số lý tưởng thì False.
+    noi_K (16/12/2026, THIET_KE.md mục 5.4b): cặp có cấu tử mang Tₘ dự đoán nới ngưỡng thêm đúng biên lỏng của cặp."""
+    return bool(np.isfinite(t_ly_tuong) and float(t_du_doan) < float(t_ly_tuong) - NGUONG_DUOI_LY_TUONG_K - noi_K)
 
 
 # 14/10/2026 sáng (quyết định của đề tài, HAN_CHE G17):
@@ -1208,6 +1766,24 @@ def bo_cap_g17(kho: pd.DataFrame, tat_ca: pd.DataFrame) -> Tuple[pd.DataFrame, d
     return tat_ca[~bo].reset_index(drop=True), dem
 
 
+def _cap_loai_v_ba_tang(kho: pd.DataFrame, ung: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """Cặp loại V của kho ba tầng (v1.9, SO_GHI.md 17/12): MỘT phía luôn là chất tầng 1 (ghép với mọi chất của `ung`), cộng mọi cặp hai chất
+    VietHerb (tầng 3) để so được với lượt luận văn. Cặp không thứ tự, lấy một lần, chỉ số nhỏ đứng trước (như triu_indices)."""
+    t = kho["tang"].to_numpy()
+    u1 = ung[t[ung] == TANG_DU_LIEU]
+    u3 = ung[t[ung] == TANG_VIETHERB]
+    ias, ibs = [], []
+    for a in u1:
+        b = ung[ung != a]
+        b = b[(t[b] != TANG_DU_LIEU) | (b > a)]          # cặp hai chất tầng 1 chỉ lấy ở chất có chỉ số nhỏ hơn
+        ias.append(np.minimum(a, b).astype(np.int32))
+        ibs.append(np.maximum(a, b).astype(np.int32))
+    x, y = np.triu_indices(len(u3), k=1)
+    ias.append(u3[x].astype(np.int32))
+    ibs.append(u3[y].astype(np.int32))
+    return np.concatenate(ias), np.concatenate(ibs)
+
+
 def dung_cap_loai_v(kho: pd.DataFrame, T_dung: float) -> Tuple[pd.DataFrame, int, int]:
     """Cặp KHÔNG thứ tự (A, B): cả hai trung tính, có Tm, có ít nhất một vị trí liên kết hydro (12/10/2026 khuya, v1.5,
     `_so_vi_tri_lk_h`); ít nhất một chất có nhóm cho H; T eutectic lý tưởng ≤ T dùng + 30 K.
@@ -1216,17 +1792,23 @@ def dung_cap_loai_v(kho: pd.DataFrame, T_dung: float) -> Tuple[pd.DataFrame, int
     ung = kho.index[(~kho["mang_dien"]) & th["tm_K"].notna() & ~kho["de_bay_hoi"]     # 12/10/2026: bỏ chất sôi < 150 °C
                     & (kho["so_vi_tri_lk_h"] >= 1)                                   # 12/10/2026 khuya: bỏ chất không vị trí liên kết hydro
                     & ~kho["cmr_1ab"]].to_numpy()                                     # 13/10/2026: bỏ chất CMR hài hoà 1A/1B
-    a, b = np.triu_indices(len(ung), k=1)
-    ia, ib = ung[a], ung[b]
-    cho = (kho.loc[ia, "so_nhom_cho_h"].to_numpy() >= 1) | (kho.loc[ib, "so_nhom_cho_h"].to_numpy() >= 1)
+    if GM.che_do_kho() == "ba_tang":
+        ia, ib = _cap_loai_v_ba_tang(kho, ung)
+    else:
+        a, b = np.triu_indices(len(ung), k=1)
+        ia, ib = ung[a], ung[b]
+    ch = kho["so_nhom_cho_h"].to_numpy()
+    cho = (ch[ia] >= 1) | (ch[ib] >= 1)
     ia, ib = ia[cho], ib[cho]
     t_eu = np.concatenate([t_eu_ly_tuong(th.loc[ia[s:s + 20000], "tm_K"], th.loc[ia[s:s + 20000], "hm_kJ"],
                                          th.loc[ib[s:s + 20000], "tm_K"], th.loc[ib[s:s + 20000], "hm_kJ"])
                            for s in range(0, len(ia), 20000)]) if len(ia) else np.array([])
-    giu = t_eu <= T_dung + NGUONG_LY_TUONG_K
+    # 16/12/2026 (THIET_KE.md mục 5.4b): cặp có cấu tử mang Tₘ dự đoán nới ngưỡng 30 K thêm đúng biên lỏng của cặp
+    noi = _noi_cap_vec(kho, ia, ib) if len(ia) else np.array([])
+    giu = t_eu <= T_dung + NGUONG_LY_TUONG_K + noi
     return pd.DataFrame({"i_a": ia[giu], "i_b": ib[giu], "T_eu_ly_tuong_K": np.round(t_eu[giu], 2),
                          "hm_uoc_a": th.loc[ia[giu], "hm_uoc_walden"].to_numpy(),
-                         "hm_uoc_b": th.loc[ib[giu], "hm_uoc_walden"].to_numpy()}), int(len(ung)), int(cho.sum())
+                         "hm_uoc_b": th.loc[ib[giu], "hm_uoc_walden"].to_numpy(), "noi_K": noi[giu]}), int(len(ung)), int(cho.sum())
 
 
 def _nhan_ab(x_a: float) -> str:
@@ -1241,8 +1823,9 @@ def _danh_gia_loai_v(kho, mien, da_do, cac: List[tuple], huong, T_dung, eta_luu,
     if not cac:
         return []
     nhanh_muc = HUONG[huong][0]
-    he_ab = [_he(kho.iloc[c[0]], kho.iloc[c[1]], c[2], T_dung) for c in cac]
-    he_ba = [_he(kho.iloc[c[1]], kho.iloc[c[0]], c[3], T_dung) for c in cac]
+    L = _TenSmiles(kho)
+    he_ab = [_he(L[c[0]], L[c[1]], c[2], T_dung) for c in cac]
+    he_ba = [_he(L[c[1]], L[c[0]], c[3], T_dung) for c in cac]
     _, eh_ab, meta_eta = du_doan_lo("visc", he_ab)
     _, eh_ba, _ = du_doan_lo("visc", he_ba)
     eta = DH.doi_nguoc_don_vi("visc", (eh_ab + eh_ba) / 2.0)
@@ -1288,7 +1871,8 @@ def _danh_gia_loai_v(kho, mien, da_do, cac: List[tuple], huong, T_dung, eta_luu,
                    "ly_do_mien": " | ".join(sorted({x for n in mi for x in mi[n]["ly_do"]})),
                    "do_giong_he": min(mi[n]["do_giong_he"] for n in mi),
                    "cap_da_co_so_do": frozenset((kho.at[ia, "khoa"], kho.at[ib, "khoa"])) in da_do,
-                   "mo_hinh_tam": bool((meta_te or {}).get("tam") or meta_eta["tam"] or meta_muc["tam"])})
+                   "mo_hinh_tam": bool((meta_te or {}).get("tam") or meta_eta["tam"] or meta_muc["tam"]),
+                   **_cot_tm_cap(kho, ia, ib)})
     return ra
 
 
@@ -1309,6 +1893,7 @@ def chay_loai_v(huong: str = "dien_ly", T_dung: Optional[float] = None, eta_max:
     bien = bien_te_k()
     t0 = time.time()
     kho = dung_kho()
+    can_ghs_du(kho)                      # 16/12/2026 (soát F1)
     cap_all, n_ung, n_cap_cho = dung_cap_loai_v(kho, T_dung)
     cap = cap_all
     if gioi_han_cap and gioi_han_cap < len(cap_all):
@@ -1318,7 +1903,8 @@ def chay_loai_v(huong: str = "dien_ly", T_dung: Optional[float] = None, eta_max:
                "loai_v": True, "walden_ds_kJ": WALDEN_DS_KJ, "yalkowsky_ds_mach_kJ": YALKOWSKY_DS_MACH_KJ, "nguong_ly_tuong_K": NGUONG_LY_TUONG_K, "x_loai_v": X_LOAI_V,
                "nguong_duoi_ly_tuong_K": NGUONG_DUOI_LY_TUONG_K,                                     # 13/10/2026, G15
                "gioi_han_cap": gioi_han_cap, "hat_giong_mau": hat_giong_mau, "nguong_tho_K": NGUONG_THO_K, "bien_te_K": bien,
-               "manh": manh}                                   # 11/10/2026 (soát lượt 8): như chay
+               "bien_tm_du_doan_K": _bien_tm_du_doan_ts(),
+               "manh": manh}                                 # 11/10/2026 (soát lượt 8): như chay
     vt = van_tay(kho, tham_so, ["te", "visc", nhanh_muc])
     thu_muc = THU_MUC_KQ / ("%s_loaiV_%.0fK_%s" % (huong, T_dung, vt["bam"]))
     (thu_muc / "manh").mkdir(parents=True, exist_ok=True)
@@ -1351,7 +1937,8 @@ def chay_loai_v(huong: str = "dien_ly", T_dung: Optional[float] = None, eta_max:
                 if trang_thai(T_dung, max(tab, tba), bien) == "long":
                     cap_long.add((ia_, ib_))
                     tlt = float(t_long_ly_tuong(tm_[ia_], hm_[ia_], tm_[ib_], hm_[ib_], x))
-                    if lech_duoi_ly_tuong(max(tab, tba), tlt):     # 13/10/2026 (G15): lỏng "quá tốt" so với lý tưởng, trái vật lý
+                    # 13/10/2026 (G15): lỏng "quá tốt" so với lý tưởng, trái vật lý; 16/12/2026: nới theo biên của cặp
+                    if lech_duoi_ly_tuong(max(tab, tba), tlt, float(c.at[k, "noi_K"])):
                         n_lech += 1
                         continue
                     cac.append((ia_, ib_, x, X_THO[jb], tab, tba,
@@ -1415,9 +2002,10 @@ def xep_hang_lai(huong: str, T_dung: Optional[float] = None, eta_max: float = 10
     vt = json.loads((d / "VAN_TAY.json").read_text(encoding="utf-8"))
     can_bang_t_soi()
     kho = dung_kho()
+    can_ghs_du(kho)                      # 16/12/2026 (soát F1)
     nhanh_muc, ten_muc, don_vi_muc = HUONG[huong]
     vt_nay = van_tay(kho, vt["tham_so"], ["te", "visc", nhanh_muc])
-    for k in ("kho", "mo_hinh", "mien", "ma_phu", "tm_ung_vien"):
+    for k in KHOA_VAN_TAY_XEP_LAI:
         if (not _ma_phu_khop(vt.get(k), vt_nay.get(k)) if k == "ma_phu" else vt_nay.get(k) != vt.get(k)):
             raise RuntimeError("khoá %s của vân tay hiện hành khác lượt %s: không xếp hạng lại được, phải chạy lại lượt" % (k, d.name))
     tien_goc = "LOAI_V_" if loai_v else ""
@@ -1450,6 +2038,18 @@ def xep_hang_lai(huong: str, T_dung: Optional[float] = None, eta_max: float = 10
 
 
 # ───────────────────────────── tra kết quả đã chạy (cho tro_ly.tim_he chế độ toàn kho, nhanh) ─────────────────────────────
+# 26/12/2026 (web theo bài báo): bài báo giữ bảng DES loại V của lượt v1.7, chạy trên kho cấu tử dữ liệu học và VietHerb. Kho ba tầng không
+# có lượt loại V riêng, nên chế độ ba_tang nhận ĐÚNG hai lượt này, ghim bằng băm VAN_TAY.json, và vẫn đòi cùng mô hình, cùng hiệu chỉnh miền.
+LUOT_LOAI_V_BAI_BAO = {"dien_ly_loaiV_298K_ed0fc7f843ba": "5351396b3dac3ac6", "co2_loaiV_313K_3e773ebdd2a2": "41e88c9ad1072f32"}
+
+
+def _la_loai_v_bai_bao(d: Path, vt: dict, mien: str) -> bool:
+    """Lượt loại V v1.7 của bài báo: đúng tệp vân tay đã ghim, đúng mô hình và hiệu chỉnh miền đang dùng."""
+    if GM.che_do_kho() != "ba_tang" or _bam_tep(d / "VAN_TAY.json") != LUOT_LOAI_V_BAI_BAO.get(d.name) or vt.get("mien") != mien:
+        return False
+    return isinstance(vt.get("mo_hinh"), dict) and bool(vt["mo_hinh"]) and vt["mo_hinh"] == _mo_hinh_hien_hanh(list(vt["mo_hinh"]))
+
+
 def _luot_moi_nhat(huong: str, T_dung: float, eta_max: float, loai_v: bool, ca_luot_thu: bool = False):
     """Thư mục lượt mới nhất cùng hướng, cùng T đã xếp hạng xong (bỏ lượt thử có giới hạn cặp, trừ khi ca_luot_thu).
     12/10/2026 tối: chỉ nhận lượt cùng PHIEN_BAN, cùng mã miền áp dụng và thứ tự cấu tử (`_ma_phu`), cùng tệp hiệu chỉnh miền với mã
@@ -1469,7 +2069,12 @@ def _luot_moi_nhat(huong: str, T_dung: float, eta_max: float, loai_v: bool, ca_l
             continue
         if vt["tham_so"].get("gioi_han_cap") and not ca_luot_thu:
             continue
-        if vt.get("phien_ban") != PHIEN_BAN or not _ma_phu_khop(vt.get("ma_phu"), ma_phu) or vt.get("mien") != mien:
+        bai_bao = loai_v and _la_loai_v_bai_bao(d, vt, mien)
+        if not bai_bao and (vt.get("phien_ban") != PHIEN_BAN or not _ma_phu_khop(vt.get("ma_phu"), ma_phu) or vt.get("mien") != mien):
+            continue
+        if not bai_bao and vt.get("che_do_kho") != GM.che_do_kho():      # 17/12/2026 (v1.9): lượt kho VietHerb và lượt kho ba tầng không nhận lẫn nhau
+            continue
+        if not bai_bao and not _van_tay_tm_khop(vt):          # 16/12/2026: nguồn Tₘ khác, hay tệp Tₘ dự đoán, tệp biên đã đổi thì không nhận (soát F2)
             continue
         # Tên thư mục làm tròn K chỉ dùng tìm nhanh. Số trong bảng phải
         # thuộc đúng nhiệt độ yêu cầu và đúng nhiệt độ đã ghi trong vân tay.
@@ -1501,6 +2106,20 @@ def _nhiet_do_dang_co(huong: str, eta_max: float, loai_v: bool, chi_nades: bool)
         if _luot_moi_nhat(huong, t, eta_max, loai_v) == d:
             ds.add(t)
     return sorted(ds)
+
+
+def _bang_dang_co(huong: str, loai_v: bool, chi_nades: bool) -> list:
+    """Các bảng tra được ở ngưỡng độ nhớt khác, [{eta_max_mPas, nhiet_do_K}] theo ngưỡng tăng dần (26/12/2026): hỏi ngưỡng không có bảng
+    thì câu trả lời nêu được ngưỡng đang có."""
+    tien_to = ("LOAI_V_" if loai_v else "") + (TIEN_TO_NADES if chi_nades else "")
+    eta = set()
+    for f in THU_MUC_KQ.glob("%s_*K_*/%sTOM_TAT_eta*.json" % (huong, tien_to)):
+        try:
+            eta.add(float(f.stem.split("_eta")[-1]))
+        except ValueError:
+            continue
+    ds = [{"eta_max_mPas": e, "nhiet_do_K": _nhiet_do_dang_co(huong, e, loai_v, chi_nades)} for e in sorted(eta)]
+    return [b for b in ds if b["nhiet_do_K"]]
 
 
 # 08/10/2026: các bước kiểm thực nghiệm đề xuất kèm danh sách ứng viên. Hướng chất điện ly theo đúng trình tự Robson 2025
@@ -1537,7 +2156,8 @@ def buoc_kiem(huong: str, T_dung: float, P_bar: Optional[float] = None) -> Optio
     return {"cac_buoc": [b.format(T=t, T_phu=t_phu, P=p, P_dc=_so_vi(P_DOI_CHIEU)) for b in m["cac_buoc"]], "can_cu": m["can_cu"]}
 
 COT_DE_XUAT = ["hang_pareto", "hba", "hbd", "ti_le", "x1_hba", "T_hoa_long_K", "long_o_298K", "T_eu_K", "x1_eu", "eta_mPas",
-               "muc_tieu", "muc_tieu_doi_chieu", "co_vat_ly", "khoang_90_lo", "khoang_90_hi", "mien_chung", "ly_do_mien", "do_giong_he",
+               "muc_tieu", "muc_tieu_doi_chieu", "co_vat_ly", "loai_tm", "bien_te_K", "r2_thuc_dung_tm", "tm_du_doan_hba",
+               "tm_du_doan_hbd", "khoang_90_lo", "khoang_90_hi", "mien_chung", "ly_do_mien", "do_giong_he",
                "cap_da_co_so_do", "co_lech_thu_tu", "so_loai_cay_vn_hba", "so_loai_cay_vn_hbd", "ho_thuc_vat_hba",
                "ho_thuc_vat_hbd", "nguon_hba", "nguon_hbd", "ho_hoa_hoc_hba", "ho_hoa_hoc_hbd", "shap_muc_tieu", "shap_eta", "shap_te"]
 
@@ -1559,7 +2179,7 @@ def tra_ket_qua(huong: str, T_dung: Optional[float] = None, top: int = 10, chi_v
         return {"ok": False, "loi": "chưa có lượt sàng lọc đầy đủ đã xếp hạng cho hướng %s%s ở %.2f K, η tối đa %g mPa·s. "
                                     "Nhiệt độ hiện tra được với các bộ lọc này: %s. %s" % (huong, " loại V" if loai_v else "", T_dung,
                                                                                        eta_max, nhiet_do or "chưa có", goi_y),
-                "nhiet_do_dang_co_K": co}
+                "nhiet_do_dang_co_K": co, "bang_dang_co": [] if co else _bang_dang_co(huong, loai_v, chi_nades)}
     if chi_nades:          # 13/10/2026 tối (G16): bảng xếp hạng lại chỉ trên cặp có cả hai cấu tử tự nhiên (xep_hang_chi_nades)
         tien_to += TIEN_TO_NADES
         if not (d / ("%sTOM_TAT_eta%g.json" % (tien_to, eta_max))).exists():
@@ -1618,6 +2238,7 @@ def tra_ket_qua(huong: str, T_dung: Optional[float] = None, top: int = 10, chi_v
                       # 13/10/2026 tối (G16)
                       + ("; bộ lọc chỉ NADES: chỉ xét cặp có cả hai cấu tử có căn cứ nguồn gốc tự nhiên (VietHerb, danh mục chất chuyển "
                          "hoá sơ cấp, nước), xếp hạng lại và kiểm quy luật vật lý trong tập này" if chi_nades else "")),
+          **({"pham_vi_kho": "du_lieu_vietherb"} if loai_v and d.name in LUOT_LOAI_V_BAI_BAO else {}),
           "ung_vien": uv,
           "buoc_kiem_thuc_nghiem_de_xuat": buoc_kiem(huong, T_dung, tom.get("P_bar"))}
     f_ho = d / ("%sTOP_THEO_HO_eta%g.csv" % (tien_to, eta_max))      # 08/10/2026: mỗi tổ hợp họ một ứng viên (đa dạng)

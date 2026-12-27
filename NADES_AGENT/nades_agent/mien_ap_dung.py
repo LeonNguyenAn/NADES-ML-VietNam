@@ -229,10 +229,23 @@ def kiem(nhanh: str, bang_he: pd.DataFrame, cau_tu: List[dict], phan_loai: dict)
         # 08/10/2026 (đã duyệt): thiếu Tm là NGOÀI MIỀN, không còn là cẩn trọng - thí nghiệm che Tm (HAN_CHE C8): thiếu Tm của một
         # cấu tử thì mọi mô hình Tₑ cho R² âm, MAE 66–79 K (đủ Tm 0,83, 18 K). Chuỗi mở đầu "thiếu Tm cấu tử tinh khiết" được
         # tinh_chat dò để không báo số Tₑ; sang_loc.Mien.kiem phải trùng luật này (kiem_sang_loc.py phép 2).
+        # 16/12/2026 (đã duyệt thiết kế Tₘ dự đoán, THIET_KE.md mục 5.3): "thiếu" nay là KHÔNG có Tₘ nào. Cấu tử mang Tₘ dự đoán
+        # không hạ mức miền (dàn ý bài báo Mục 4.1, 6.2); nó đi qua loai_tm, biên lỏng và khoảng 90 % riêng (bien_tm_du_doan).
         thieu = [c["ten"] for c in cau_tu if not _co_tm(c["inchikey"], c["inchikey14"])]
         if thieu:
             ly_do_ngoai.append(LY_DO_THIEU_TM + ", ".join(thieu))
     muc = "ngoai_mien" if ly_do_ngoai else ("can_than" if ly_do_can_than else "trong_mien")
-    return {"muc": muc, "ly_do": ly_do_ngoai + ly_do_can_than, "cau_tu": ct_ra,
-            "do_giong_he": round(do_giong, 3), "q90_thang_hoc": q90_theo_do_giong(nhanh, do_giong),
-            "nguong_can_than": nguong, "ban_tam": not hc}
+    ra = {"muc": muc, "ly_do": ly_do_ngoai + ly_do_can_than, "cau_tu": ct_ra,
+          "do_giong_he": round(do_giong, 3), "q90_thang_hoc": q90_theo_do_giong(nhanh, do_giong),
+          "nguong_can_than": nguong, "ban_tam": not hc}
+    if nhanh == "te":
+        ra.update(thong_tin_tm_du_doan(cau_tu))
+    return ra
+
+
+def thong_tin_tm_du_doan(cau_tu: List[dict]) -> dict:
+    """{cau_tu_tm_du_doan: tên các cấu tử dùng Tₘ dự đoán, so_cau_tu_tm_du_doan, loai_tm} (16/12/2026). Nước không tính."""
+    from nades_agent import goi_mo_hinh as GM
+    from nades_agent.bien_tm_du_doan import loai_tm
+    du = [c["ten"] for c in cau_tu if c["smiles"] != "O" and GM.nguon_tm_chat(c["inchikey"], c["inchikey14"]) == "du_doan"]
+    return {"cau_tu_tm_du_doan": du, "so_cau_tu_tm_du_doan": len(du), "loai_tm": loai_tm(len(du))}

@@ -6,6 +6,8 @@ Huy hiệu trên trỏ tới kết quả kiểm tự động của GitHub Action
 
 Kho mã công khai của đề tài luận văn thạc sĩ cùng tên. Kho chứa phần học máy và công cụ sàng lọc của đề tài, đủ để dùng lại bốn mô hình dự đoán tính chất của dung môi eutectic sâu (DES) và dung môi eutectic sâu tự nhiên (NADES), học lại đúng bốn mô hình đó, và đọc danh sách ứng viên đã sàng lọc cho hai hướng ứng dụng: chất điện ly, và hấp thụ, chuyển hóa và lưu trữ CO₂.
 
+Dữ liệu, mô hình và phần sàng lọc xét DES nói chung, gồm cả NADES. Tên NADES-Agent ứng với thư viện hợp chất thiên nhiên và các bảng xếp hạng chỉ NADES.
+
 Bốn tính chất: nhiệt độ cộng tinh Tₑ (đo tại từng thành phần trên đường lỏng, K), độ nhớt η (mPa·s), độ dẫn điện σ (mS/cm) và độ tan CO₂ (phần mol). Trợ lý NADES-Agent, phần mô hình ngôn ngữ lớn điều phối các công cụ, chạy ở ứng dụng web và không nằm trong kho này. Mã trong kho không gọi mô hình ngôn ngữ lớn và không cần khóa API.
 
 ## Ứng dụng web
@@ -18,7 +20,7 @@ https://nades-agent.streamlit.app
 data/raw/DATA_SACH_FINAL/            dữ liệu huấn luyện bốn tính chất (η, σ bỏ dòng NIST ILThermo, Tₑ bỏ dòng DESignSolvents)
 data/training_v2/BANG_TM_HM.csv      nhiệt độ nóng chảy, nhiệt nóng chảy chất tinh khiết (đầu vào mô hình Tₑ)
 data/tu_dien_chat/                   từ điển tên chất sang SMILES của đề tài
-data/processed/screening_library/    bảng rút gọn của công cụ Sàng lọc (chất dễ bay hơi, chất CMR)
+data/processed/screening_library/    thư viện cấu tử ba tầng kèm Tₘ dự đoán, bảng rút gọn chất dễ bay hơi và chất CMR
 results/modeling_18model_v2/         bốn mô hình được chọn, thành viên mô hình ghép, tom_tat.json
 results/screening/                   50 hỗn hợp ứng viên xếp đầu của hai lần sàng lọc chính và bản chỉ NADES
 src/                                 dựng đặc trưng, huấn luyện, xuất mô hình
@@ -122,11 +124,11 @@ python NADES_AGENT/sang_loc.py --huong co2                     # hấp thụ CO�
 python NADES_AGENT/sang_loc.py --huong dien_ly --gioi-han-cap 500   # chạy thử trên 500 cặp
 ```
 
-Một lần sàng lọc mới cần kho cấu tử dựng từ VIETHERB (`data/processed/screening_library/vietherb_component_pool_v3.csv`) và bảng nhiệt độ nóng chảy của chất ứng viên (`data/processed/screening_library/TM_UNG_VIEN_VIETHERB.csv`). Hai tệp này không nằm trong gói công khai. Công cụ còn so băm dữ liệu Tₑ, η, σ với kê khai mô hình như mã học lại, nên với bản công khai công cụ dừng ở mô hình Tₑ, η, σ cho tới khi dựng lại bản đầy đủ (mục dưới). Vì vậy repo công bố kết quả của hai lần sàng lọc chính đã chạy, gói công khai chưa chạy lại được lần sàng lọc mới.
+Kết quả của bài báo chạy bằng công cụ Sàng lọc v1.12 với hai biến môi trường `NADES_KHO=ba_tang` và `NADES_NGUON_TM=co_du_doan`. Repo có danh sách 82.010 chất của thư viện ba tầng và Tₘ dự đoán (`data/processed/screening_library/THU_VIEN_BA_TANG.csv.gz`). Cùng thư mục có Tₘ thực nghiệm của 4.548 trên 4.642 chất, nhiệt độ sôi và phân loại nguy hại, tách tệp theo giấy phép của nguồn. 94 giá trị Tₘ còn lại chỉ ghi tên nguồn (`data/processed/screening_library/SO_KHONG_DANG_LAI.csv`). Các bảng này để người đọc kiểm đầu vào của lần sàng lọc, chưa ở định dạng mà công cụ đọc trực tiếp. Công cụ còn so băm dữ liệu Tₑ, η, σ với kê khai mô hình như mã học lại, nên với bản công khai công cụ dừng ở mô hình Tₑ, η, σ cho tới khi dựng lại bản đầy đủ (mục dưới). Vì vậy repo công bố kết quả của hai lần sàng lọc chính đã chạy, gói công khai chưa chạy lại được lần sàng lọc mới.
 
 ## Kết quả sàng lọc
 
-Thư mục `results/screening/` có 50 hỗn hợp ứng viên xếp đầu của lần sàng lọc chất điện ly ở 25°C và lần sàng lọc hấp thụ CO₂ ở 40°C, 5 bar, cả hai lấy ngưỡng độ nhớt 100 mPa·s, cùng bản xếp hạng lại chỉ trên cặp NADES. Danh sách chính gồm phần lớn muối amoni (36 trên 50 chất nhận ở lần sàng lọc chất điện ly, 42 trên 50 ở lần sàng lọc CO₂ thuộc nhóm amoni). Trong 50 cặp của mỗi lần sàng lọc, chỉ 1 cặp có cả hai cấu tử có căn cứ nguồn gốc tự nhiên, các cặp còn lại mang nhãn "DES đạt NP-like". Hai bảng chỉ NADES giữ riêng cặp mà cả hai cấu tử có căn cứ nguồn gốc tự nhiên (VietHerb, danh mục chất chuyển hóa sơ cấp tự nhiên của đề tài, nước). Từ điển cột, điều kiện chạy và cách xếp hạng ở `results/screening/README.md`.
+Thư mục `results/screening/` có 50 hỗn hợp ứng viên xếp đầu của lần sàng lọc chất điện ly ở 25°C và lần sàng lọc hấp thụ CO₂ ở 40°C, 5 bar, cả hai lấy ngưỡng độ nhớt 100 mPa·s, cùng bản xếp hạng lại chỉ trên cặp NADES. Danh sách chính gồm phần lớn muối amoni (42 trên 50 chất nhận ở lần sàng lọc chất điện ly, 21 trên 50 ở lần sàng lọc CO₂ thuộc nhóm amoni). Trong 50 cặp của mỗi lần sàng lọc, không cặp nào có cả hai cấu tử có căn cứ nguồn gốc tự nhiên, các cặp còn lại mang nhãn "DES đạt NP-like". Hai bảng chỉ NADES giữ riêng cặp mà cả hai cấu tử có căn cứ nguồn gốc tự nhiên (VietHerb, danh mục chất chuyển hóa sơ cấp tự nhiên của đề tài, nước). Từ điển cột, điều kiện chạy và cách xếp hạng ở `results/screening/README.md`.
 
 ## Dữ liệu
 
@@ -194,7 +196,7 @@ Bộ dựng repo kiểm phần này mỗi lần dựng: điền giá trị lấy
 
 * Dòng NIST ILThermo của dữ liệu η, σ: không được phân phối lại.
 * Dòng DESignSolvents của dữ liệu Tₑ (160 dòng), kể cả giá trị thật của chúng trong bảng dự đoán ngoài mẫu: không được phân phối lại.
-* Kho cấu tử VietHerb, bảng nhiệt độ nóng chảy ứng viên, tên loài và họ thực vật: không nằm trong gói công khai. Kết quả sàng lọc chỉ có tên chất, SMILES, mã VIETHERB và số loài cây.
+* Giá trị Tₘ, nhiệt độ sôi thực nghiệm và phân loại nguy hại đầy đủ của thư viện cấu tử, tên loài và họ thực vật của VIETHERB: không nằm trong gói công khai. Kết quả sàng lọc chỉ có tên chất, SMILES, mã VIETHERB và số loài cây.
 * Thành viên Random Forest của mô hình η (224.466.850 byte): đính kèm riêng ở bản ghi Zenodo, xem `results/modeling_18model_v2/visc/rf__rdkit_only_peoe/MO_HINH_WINNER/TAI_MO_HINH.md`.
 * Trợ lý NADES-Agent (mô hình ngôn ngữ lớn), bộ câu hỏi và kết quả đánh giá, dữ liệu tinh chỉnh, nhật ký chạy.
 * Lưới 28 ứng viên, tối ưu siêu tham số, mốc so sánh, phần đóng góp ΔR², bộ dựng báo cáo. Hai tệp `dung_bao_cao_shap.py` và `dung_bao_cao_nhanh.py` có mặt chỉ vì phần giải thích SHAP của công cụ Sàng lọc gọi hàm nạp mô hình và đặt tên đặc trưng trong đó.
@@ -223,6 +225,8 @@ python kiem_tra_nhanh.py
 * Mã: MIT (`LICENSE`).
 * Dữ liệu huấn luyện: tổng hợp từ văn liệu, mỗi dòng ghi nguồn ở `doi_chuan`, người dùng trích dẫn bài báo gốc.
 * `data/processed/screening_library/T_SOI_UNG_VIEN.csv`: CC BY-NC-SA 4.0, nguồn ở `data/processed/screening_library/NGUON_DU_LIEU_T_SOI.md`.
+* `data/processed/screening_library/THU_VIEN_BA_TANG.csv.gz`: gom từ COCONUT (CC0), ChEBI (CC BY 4.0), LOTUS (CC BY 4.0), VIETHERB và các bộ DES đã công bố, ghi nguồn từng chất, chi tiết ở README cùng thư mục.
+* Giá trị thực nghiệm của thư viện, cùng thư mục: `TM_THUC_NGHIEM_NGUON_MO.csv` và `PHAN_LOAI_HAI_HOA.csv` CC BY 4.0, `TM_THUC_NGHIEM_PHI_THUONG_MAI.csv` CC BY-NC 4.0, `T_SOI_THU_VIEN.csv` CC BY-NC-SA 4.0.
 * Mã VIETHERB và số loài cây trong `results/screening/`: trích dẫn bài VIETHERB ở mục dưới.
 
 ## Trích dẫn
@@ -235,6 +239,7 @@ python kiem_tra_nhanh.py
 
 ## Phiên bản
 
+* 1.1.0: công cụ Sàng lọc v1.12, thư viện cấu tử ba tầng (82.010 chất) kèm Tₘ dự đoán, giá trị Tₘ, nhiệt độ sôi và phân loại nguy hại theo giấy phép từng nguồn, bốn bảng 50 ứng viên xếp đầu lấy từ kết quả của bài báo. Dữ liệu huấn luyện và bốn mô hình không đổi so với 1.0.2.
 * 1.0.2: bỏ khỏi repo 160 dòng Tₑ lấy từ bộ DESignSolvents (kho không có giấy phép), thêm tệp định danh và phần dựng lại Tₑ của `dung_lai_du_lieu_day_du.py`, bỏ giá trị thật của các dòng đó khỏi bảng dự đoán ngoài mẫu, `tinh_lai_hieu_nang.py` ghi riêng các số chưa tính lại được. Mô hình, mã lõi và kết quả sàng lọc không đổi.
 * 1.0.1: thành viên Random Forest của mô hình η đính kèm ở bản ghi Zenodo.
 
@@ -244,16 +249,16 @@ python kiem_tra_nhanh.py
 
 ## English summary
 
-This repository holds the machine learning part of the master's thesis "NADES-Agent: retrieval, prediction and screening of natural deep eutectic solvents with a large language model integrated with property prediction tools". It contains the training data for four properties (eutectic temperature, viscosity, ionic conductivity, CO₂ solubility), the four selected models, the code that retrains exactly these models, the screening and property tools (no LLM, no API key), a quick prediction script and the top 50 candidates of the two main screening runs (electrolytes at 25°C, CO₂ absorption at 40°C and 5 bar), plus NADES-only lists.
+The data, models and screening cover deep eutectic solvents (DES) in general, natural deep eutectic solvents (NADES) included. This repository holds the machine learning part of the master's thesis "NADES-Agent: retrieval, prediction and screening of natural deep eutectic solvents with a large language model integrated with property prediction tools". It contains the training data for four properties (eutectic temperature, viscosity, ionic conductivity, CO₂ solubility), the four selected models, the code that retrains exactly these models, the screening and property tools (no LLM, no API key), a quick prediction script and the top 50 candidates of the two main screening runs (electrolytes at 25°C, CO₂ absorption at 40°C and 5 bar), plus NADES-only lists.
 
 * Install with Python 3.8 and `pip install -r requirements.txt`. Versions are pinned because each model package records the library versions and the tools refuse a mismatch.
 * Quick prediction: `python du_doan_nhanh.py --ten-hba "choline chloride" --ten-hbd glycerol --ti-le 1:2 --T 40`.
 * Retrain a model member: `python src/training_v2/xuat_mo_hinh_winner.py --nhanh te --thuat-toan rf --nen morgan_only`, then compare `van_tay`, `bam_du_lieu`, `bam_mo_hinh` in `ke_khai.json` with the shipped package.
 * Rows taken from NIST ILThermo (viscosity 2,734 rows, conductivity 2,676 rows) are not redistributed. The published viscosity and conductivity models were trained with them. Users with ILThermo access can rebuild the exact full files from the identifier files (positions, sources, components, conditions, no measured values) with `dung_lai_du_lieu_day_du.py`, which checks the data hash recorded in the model packages.
 * Rows taken from the DESignSolvents dataset (160 eutectic temperature rows, Odegova et al., Green Chem. 2024, 26, 3958, doi 10.1039/d3gc04533a, repository without a licence) are not redistributed either. The public eutectic temperature file has 4,140 of the 4,300 rows the published model was trained on, and the true values of these rows are also removed from the out-of-sample tables, so the eutectic temperature R² and errors cannot be recomputed from the repository alone. To retrain exactly, download `Melting_temperature.csv` from the DESignSolvents repository and run `dung_lai_du_lieu_day_du.py --nhanh te --designsolvents Melting_temperature.csv`. 56 rows were later corrected against the original papers and differ from DESignSolvents, so the exact file also needs those corrected values (identifier file `DESIGNSOLVENTS_DINH_DANH_*.csv`, flag column `gia_tri_khac_designsolvents`).
-* Version 1.0.2 removes these DESignSolvents rows. Models, core code and screening results are unchanged.
+* Version 1.1.0 updates the screening tool to v1.12, adds the three-tier component library (82,010 compounds) with predicted melting temperatures, and replaces the four top 50 lists with those of the paper. Training data and the four models are the same as in version 1.0.2, which removed the DESignSolvents rows.
 * The 224.5 MB random forest member of the viscosity model is attached separately to the Zenodo record of this repository, DOI 10.5281/zenodo.23885407 (all versions), which is also the DOI to cite.
-* The VietHerb component library and the candidate melting point table are not part of the public package scope yet. Running a new screening needs them.
+* The three-tier component library is in `data/processed/screening_library/THU_VIEN_BA_TANG.csv.gz` (COCONUT, CC0, ChEBI and LOTUS, CC BY 4.0, VIETHERB, and published DES components, with the source of each compound). Measured melting and boiling points and harmonised CLP hazard codes are in separate files of the same folder, split by source licence: open sources (CC BY 4.0), HMDB and DrugBank (CC BY-NC 4.0), and boiling points (CC BY-NC-SA 4.0). Values that cannot be redistributed are listed by compound and source only in `SO_KHONG_DANG_LAI.csv`.
 * Out-of-sample predictions of every split are in `results/du_doan_ngoai_mau/`. `python tinh_lai_hieu_nang.py` recomputes the published metrics from them (the eutectic temperature R² and errors only with the full file, option `--du-lieu-te`), and `python kiem_tra_nhanh.py` (also run by GitHub Actions) checks the repo. `SHA256SUMS.txt` lists the SHA-256 of every file.
 * Web app: https://nades-agent.streamlit.app. Code is MIT licensed. `data/processed/screening_library/T_SOI_UNG_VIEN.csv` is CC BY-NC-SA 4.0 (sources in `NGUON_DU_LIEU_T_SOI.md`). Data rows keep the DOI of the original paper (`doi_chuan`), please cite the original papers and VIETHERB (doi 10.1021/acs.jcim.8b00399).
 

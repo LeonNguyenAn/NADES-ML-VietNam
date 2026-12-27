@@ -55,15 +55,24 @@ def theo_ap_suat(du_doan_P: Callable[[List[float]], np.ndarray], P0: float, P_mi
             "doan_vi_pham": [[round(float(luoi[i]), 4), round(float(luoi[i + 1]), 4)] for i in sai]}
 
 
-def duong_long(x1: np.ndarray, T_long: np.ndarray, tm: List[float], hm: List[float], so_ion: List[int]) -> dict:
-    """tm, hm: Tm (K) và ΔHfus (kJ/mol) của cấu tử 1, 2 (None nếu thiếu); so_ion: số mảnh ion của cấu tử kia."""
-    loi = []
+def duong_long(x1: np.ndarray, T_long: np.ndarray, tm: List[float], hm: List[float], so_ion: List[int],
+               noi_K: float = 0.0) -> dict:
+    """tm, hm: Tm (K) và ΔHfus (kJ/mol) của cấu tử 1, 2 (None nếu thiếu); so_ion: số mảnh ion của cấu tử kia.
+    noi_K (16/12/2026, đã duyệt thiết kế Tₘ dự đoán mục 5.4b, "Nới theo biên, ghi ở SI"): cặp có cấu tử mang Tₘ dự đoán thì phép
+    "vượt Tm cao nhất" nới thêm đúng biên lỏng của cặp; điểm nằm giữa ngưỡng cũ và ngưỡng nới không là vi phạm mà ghi vào
+    co_trong_bien_tm_du_doan. noi_K = 0 cho kết quả giống hệt bản trước."""
+    loi, co_noi = [], []
     tm_co = [t for t in tm if t]
     if tm_co:
         tran = max(tm_co) + DUNG_SAI_TE_K
-        vuot = np.where(T_long > tran)[0]
+        vuot = np.where(T_long > tran + noi_K)[0]
         if len(vuot):
             loi.append("đường lỏng vượt Tm cao nhất (%.1f K) ở %d điểm x" % (max(tm_co), len(vuot)))
+        trong_noi = np.where((T_long > tran) & (T_long <= tran + noi_K))[0] if noi_K > 0 else []
+        if len(trong_noi):
+            # câu không có ngoặc đơn: mẫu "(thứ tự A, B) …" của ghi_chu_song_ngu bắt tham lam tới dấu ngoặc đóng cuối
+            co_noi.append("đường lỏng vượt Tm cao nhất %.1f K ở %d điểm x nhưng trong biên Tₘ dự đoán %.1f K"
+                          % (max(tm_co), len(trong_noi), noi_K))
     for i, (t, h) in enumerate(zip(tm, hm)):
         if not t or not h:
             continue
@@ -76,8 +85,11 @@ def duong_long(x1: np.ndarray, T_long: np.ndarray, tm: List[float], hm: List[flo
         thap = T_long[vung] < gioi_han
         if thap.any():
             loi.append("nhánh giàu cấu tử %d hạ điểm nóng chảy quá giới hạn tập hợp ở %d điểm" % (i + 1, int(thap.sum())))
-    return {"kiem": bool(tm_co), "dat": not loi, "vi_pham": loi,
-            "ghi_chu": "" if tm_co else "không có Tm cấu tử nào nên không kiểm được"}
+    ra = {"kiem": bool(tm_co), "dat": not loi, "vi_pham": loi,
+          "ghi_chu": "" if tm_co else "không có Tm cấu tử nào nên không kiểm được"}
+    if noi_K > 0:
+        ra["co_trong_bien_tm_du_doan"] = co_noi
+    return ra
 
 
 def tong_hop(ket_qua: Dict[str, dict]) -> dict:

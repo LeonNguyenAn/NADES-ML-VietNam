@@ -13,6 +13,7 @@ from typing import List, Optional
 
 import numpy as np
 
+from nades_agent import bien_tm_du_doan as BT
 from nades_agent import dinh_danh as DD
 from nades_agent import dung_hang as DH
 from nades_agent import goi_mo_hinh as GM
@@ -34,9 +35,32 @@ Y_NGHIA_BIEN = ("bien_K là sai số RMSE ngoài mẫu của mô hình Tₑ, ch�
                 "khi nhiệt độ hỏi thấp hơn)")
 
 
-def bien_te_k() -> float:
+def bien_te_k(so_cau_tu_tm_du_doan: int = 0, co_dh: bool = False) -> float:
+    """Biên lỏng (K) của cặp. 0 cấu tử mang Tₘ dự đoán: biên hiện hành (RMSE Tₑ ngoài mẫu, MIEN_AP_DUNG.json). Từ 1 (16/12/2026, tác giả
+    duyệt thiết kế Tₘ dự đoán mục 5.4): biên riêng của BIEN_TE_TM_DU_DOAN.json; thiếu tệp thì báo lỗi, không tự đặt số."""
+    if so_cau_tu_tm_du_doan:
+        c = BT.chon(so_cau_tu_tm_du_doan, co_dh)
+        if c is None:
+            raise FileNotFoundError("thiếu %s: chưa có biên cho cặp dùng Tₘ dự đoán" % BT.F_BIEN)
+        return float(c["bien_K"])
     hc = MA.hieu_chinh("te")
     return float(hc["bien_te_K"]) if hc and hc.get("bien_te_K") else BIEN_TE_K_TAM
+
+
+def khoang_90_te_k(so_cau_tu_tm_du_doan: int, co_dh: bool, q90: Optional[float]) -> Optional[float]:
+    """Nửa độ rộng khoảng dự đoán 90 % của Tₑ (K). 0 cấu tử mang Tₘ dự đoán: q90 theo độ giống như trước. Từ 1: lấy giá trị lớn hơn
+    giữa q90 đó và khoảng 90 % đo trên phép thay Tₘ (16/12/2026)."""
+    if not so_cau_tu_tm_du_doan:
+        return q90
+    c = BT.chon(so_cau_tu_tm_du_doan, co_dh)
+    if c is None:
+        raise FileNotFoundError("thiếu %s: chưa có khoảng 90 %% cho cặp dùng Tₘ dự đoán" % BT.F_BIEN)
+    return max(q90 or 0.0, float(c["khoang_90_K"]))
+
+
+def co_dh_cau_tu_tm_du_doan(ct: List[dict]) -> bool:
+    """Khi đúng MỘT cấu tử mang Tₘ dự đoán: cấu tử đó có ΔHfus trong bảng Tₘ không (chọn biên mot_cau_tu_co_dh hay _khong_dh)."""
+    return any(GM.nguon_tm_chat(c["inchikey"], c["inchikey14"]) == "du_doan" and _tm_hm(c)[1] is not None for c in ct)
 
 
 def _khoang_90(nhanh: str, y_hoc: float, q90):
@@ -100,13 +124,23 @@ def _nhanh_te(kho, x_kho, T_hoi):
             ra["trang_thai_o_T_hoi"] = {"T_hoi_K": T_hoi, "T_hoa_long_K": None, "trang_thai": "khong_ro",
                                         "ghi_chu": "thiếu Tm và không có số đo: chưa xác định được hỗn hợp có lỏng ở nhiệt độ hỏi không"}
         return ra
+    # 16/12/2026 (đã duyệt thiết kế Tₘ dự đoán mục 5.4, 5.5): cấu tử thiếu Tₘ thực nghiệm mà có Tₘ dự đoán thì dự đoán Tₑ, kèm loại
+    #   Tₘ, nguồn Tₘ từng cấu tử (thứ tự câu hỏi), biên lỏng và khoảng 90 % riêng của cặp (BIEN_TE_TM_DU_DOAN.json)
+    so_du = int(ra["mien"].get("so_cau_tu_tm_du_doan", 0))
+    co_dh = co_dh_cau_tu_tm_du_doan(kho) if so_du == 1 else False
+    ra["loai_tm"] = ra["mien"].get("loai_tm", "do")
+    ra["nguon_tm"] = [GM.nguon_tm_chat(c["inchikey"], c["inchikey14"]) for c in kho]
+    ra["cau_tu_tm_du_doan"] = list(ra["mien"].get("cau_tu_tm_du_doan", []))
+    ra["bien_te_K"] = bien_te_k(so_du, co_dh)
+    if so_du:                                   # R² của mô hình Tₑ khi thay Tₘ đo bằng Tₘ dự đoán, cho câu cảnh báo do mã dựng
+        ra["r2_thuc_dung_tm"] = float(BT.chon(so_du, co_dh)["r2_thuc_dung"])
     luoi = np.round(np.arange(0.05, 0.9501, 0.01), 4)
 
     def ham(xs):
         y, _, _ = _du_doan_thuong("te", [_mo_ta_he(kho, [x, 1 - x], T_TE) for x in xs])
         return y
     y_hoi, kq, _ = _du_doan_thuong("te", [he])
-    BIEN_TE_K = bien_te_k()
+    BIEN_TE_K = ra["bien_te_K"]
     eu = suy_eutectic(ham, 0.05, 0.95, 0.01)
     x_cong, t_cong = eu["duong_cong"]
     # Mô hình cây học thuộc các tỉ lệ nguyên hay đo (1:2 → 0,3333) nên đường cong có "hố hẹp" đúng tại đó mà
@@ -130,9 +164,11 @@ def _nhanh_te(kho, x_kho, T_hoi):
     so_ion = [DD.thong_tin_cau_truc(c["smiles"])["so_manh"] for c in kho]
     # kiểm trên đường THÔ (chưa làm trơn): làm trơn có thể che điểm vi phạm
     t_tho = ham(list(x_cong))
-    ra["vat_ly"] = VL.duong_long(np.asarray(x_cong), np.asarray(t_tho), [v[0] for v in tm], [v[1] for v in tm], so_ion)
+    ra["vat_ly"] = VL.duong_long(np.asarray(x_cong), np.asarray(t_tho), [v[0] for v in tm], [v[1] for v in tm], so_ion,
+                                 noi_K=BIEN_TE_K if so_du else 0.0)          # 16/12/2026: nới theo biên, THIET_KE.md mục 5.4b
     ra["du_doan"] = {"T_hoa_long_tai_ti_le_hoi_K": _ve_so(y_hoi[0], 2),
-                     "khoang_90_K": _khoang_90("te", float(y_hoi[0]), ra["mien"].get("q90_thang_hoc")),
+                     "khoang_90_K": _khoang_90("te", float(y_hoi[0]),
+                                               khoang_90_te_k(so_du, co_dh, ra["mien"].get("q90_thang_hoc"))),
                      "T_eutectic_K": _ve_so(eu["te_eutectic"], 2), "x1_eutectic": _ve_so(eu["x1_eutectic"], 2),
                      "cuc_tieu_o_bien": eu["cuc_tieu_o_bien"], "do_rong_day": _ve_so(eu["do_rong_day"], 2),
                      "cuc_tieu_tai_ti_le_nguyen": tai_ti_le_nguyen, "hai_cuc_tieu": hai_cuc_tieu,
@@ -162,7 +198,7 @@ def _nhanh_te(kho, x_kho, T_hoi):
     return ra
 
 
-def _nhanh_long(nhanh, ct, x, T, P, trang_thai):
+def _nhanh_long(nhanh, ct, x, T, P, trang_thai, bien=None):
     ra = {"tinh_chat": TEN_TC[nhanh], "don_vi": TS.DON_VI[nhanh]}
     he = _mo_ta_he(ct, x, T, P)
     bang = DH.dung_bang(nhanh, [he])
@@ -170,7 +206,7 @@ def _nhanh_long(nhanh, ct, x, T, P, trang_thai):
     ra["mien"] = MA.kiem(nhanh, bang, ct, PL.phan_loai_he(ct))
     if trang_thai == "co_the_ran" and not ra["so_do"]["co_so_do"]:
         ra["khong_bao"] = ("ở %.2f K hỗn hợp có thể còn rắn (dưới nhiệt độ cộng tinh quá %.0f K), nên không báo %s"
-                           % (T, bien_te_k(), TEN_TC[nhanh]))
+                           % (T, bien_te_k() if bien is None else bien, TEN_TC[nhanh]))   # 16/12/2026: biên của cặp
         return ra
     y, kq, _ = _du_doan_thuong(nhanh, [he])
     y_hoc = float(kq["y"][0])                      # thang học, để cộng trừ q90 trước khi đổi ngược
@@ -285,7 +321,8 @@ def tra_cuu_he(cau_tu: List[dict], ti_le: Optional[List[float]] = None, x: Optio
                 P = 1.0
                 gia_dinh.append("CO₂: áp suất không nêu, dùng 1 bar (CO₂ tinh khiết)")
         try:
-            ket_qua[n] = _nhanh_long(n, ctn, xn, T_K, P, trang_thai_kho if n == "co2" else trang_thai)
+            ket_qua[n] = _nhanh_long(n, ctn, xn, T_K, P, trang_thai_kho if n == "co2" else trang_thai,
+                                     ((ket_qua.get("te") or {}).get("trang_thai_o_T_hoi") or {}).get("bien_K"))
             if n == "co2" and nuoc_phan_tram_khoi_luong:
                 _danh_dau_nuoc(ket_qua[n])
         except RuntimeError as e:

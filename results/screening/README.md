@@ -1,6 +1,6 @@
 # Kết quả sàng lọc: 50 hỗn hợp ứng viên xếp đầu
 
-Bốn bảng lấy từ hai lần sàng lọc toàn kho chính của công cụ Sàng lọc (sang_loc v1.7), sinh bằng mã từ tệp kết quả gốc: bỏ cột chỉ số nội bộ, cột trạng thái mô hình và họ thực vật của VietHerb, thêm mã hợp chất VIETHERB. Không có tên loài, tên Latin hay họ thực vật nào trong các bảng.
+Bốn bảng lấy từ hai lần sàng lọc toàn kho chính của công cụ Sàng lọc (sang_loc v1.12), thư viện ba tầng, sinh bằng mã từ tệp kết quả gốc: bỏ cột chỉ số nội bộ, cột trạng thái mô hình và họ thực vật của VietHerb, thêm mã hợp chất VIETHERB. Không có tên loài, tên Latin hay họ thực vật nào trong các bảng.
 
 | Tệp | Hướng ứng dụng | Tập cặp được xếp hạng |
 |---|---|---|
@@ -17,20 +17,22 @@ Bốn bảng lấy từ hai lần sàng lọc toàn kho chính của công cụ 
 | Áp suất CO₂ | không áp dụng | 5 bar xếp hạng, 1 bar chỉ để đối chiếu |
 | Tính chất mục tiêu | Độ dẫn điện σ (mS/cm) | Độ tan CO₂ (phần mol) |
 | Ngưỡng độ nhớt | η không quá 100 mPa·s | η không quá 100 mPa·s |
-| Số cặp khả dĩ (chất nhận mang điện ghép chất cho) | 110.055 | 110.055 |
-| Số cặp thiếu nhiệt độ nóng chảy, không xếp hạng | 93.951 | 93.951 |
-| Số cặp đủ nhiệt độ nóng chảy được chạy | 16.104 | 16.104 |
-| Số cặp qua lọc thô theo nhiệt độ cộng tinh | 5.174 | 6.967 |
-| Số cặp lỏng ở nhiệt độ sàng lọc | 2.909 | 4.528 |
-| Số cặp đạt ngưỡng độ nhớt | 1.005 | 2.907 |
-| Số cặp ngoài miền áp dụng | 0 | 0 |
-| Số cặp vi phạm quy luật vật lý bị bỏ | 16 | 44 |
-| Số cặp được xếp hạng | 989 | 2.863 |
-| Số cặp đạt ngưỡng trong lượt chỉ NADES | 93 | 253 |
-| Số cặp được xếp hạng trong lượt chỉ NADES | 76 | 231 |
-| Chất có căn cứ nguồn gốc tự nhiên trong kho | 1.662 trên 1.951 | 1.662 trên 1.951 |
+| Số cặp khả dĩ (chất nhận mang điện ghép chất cho) | 8.587.863 | 8.587.863 |
+| Số cặp thiếu nhiệt độ nóng chảy, không xếp hạng | 226.962 | 226.962 |
+| Số cặp đủ nhiệt độ nóng chảy được chạy | 8.360.901 | 8.360.901 |
+| Số cặp qua lọc thô theo nhiệt độ cộng tinh | 1.078.630 | 2.493.645 |
+| Số cặp lỏng ở nhiệt độ sàng lọc | 356.906 | 804.436 |
+| Số cặp đạt ngưỡng độ nhớt | 131.914 | 486.155 |
+| Còn lại sau khi bỏ thêm chất dễ bay hơi và chất không đạt NP-like | 126.077 | 477.919 |
+| Số cặp ngoài miền áp dụng | 0 | 137 |
+| Số cặp vi phạm quy luật vật lý bị bỏ | 1 | 91 |
+| Số cặp được xếp hạng | 126.076 | 477.705 |
+| Số cặp đạt ngưỡng trong lượt chỉ NADES | 177 | 604 |
+| Số cặp được xếp hạng trong lượt chỉ NADES | 150 | 588 |
 
-Kho cấu tử gồm chất của bốn bộ dữ liệu huấn luyện và chất của VietHerb đạt tiêu chí NP-like của đề tài. Bảng chính chỉ ghép chất nhận mang điện (muối, ion lưỡng tính) với chất cho trung tính có ít nhất một nhóm cho liên kết hydro. Cặp có chất thiếu nhiệt độ nóng chảy tinh khiết không được xếp hạng, vì khi thiếu số này mô hình Tₑ cho R² âm. Chất trung hòa sôi dưới 150°C và chất có phân loại hài hòa CMR loại 1A, 1B không được ghép (hai bảng rút gọn ở `data/processed/screening_library/`).
+Thư viện cấu tử có ba tầng: 1.172 chất của các DES đã công bố, 79.372 hợp chất thiên nhiên từ COCONUT, ChEBI, LOTUS và 1.466 chất của VIETHERB không trùng tầng 1 (`data/processed/screening_library/THU_VIEN_BA_TANG.csv.gz`). Cặp được xét khi có ít nhất một chất tầng 1, hoặc khi cả hai chất thuộc VIETHERB. Bảng chính chỉ ghép chất nhận mang điện (muối, ion lưỡng tính) với chất cho trung tính có ít nhất một nhóm cho liên kết hydro. Chất chưa có nhiệt độ nóng chảy thực nghiệm dùng số dự đoán và được đánh dấu ở cột `tm_du_doan_*`, chất không có cả hai thì không được xếp hạng. Chất trung hòa sôi dưới 150°C và chất có phân loại hài hòa CMR loại 1A, 1B không được ghép.
+
+Các bảng này là kết quả của mô hình, chưa qua thực nghiệm. Phần rà soát 40 hỗn hợp ứng viên xếp đầu về phản ứng phụ, độc tính và khả năng mua chất nằm ở tài liệu bổ sung của bài báo, không áp vào thứ hạng ở đây.
 
 ## Cách xếp hạng
 
@@ -40,10 +42,10 @@ Với mỗi cặp, công cụ xét các tỉ lệ 1:1, 1:2, 1:3, 1:4 và tỉ l�
 
 Cột `ma_vietherb_hba`, `ma_vietherb_hbd` lấy từ cột `vn_id` của kho cấu tử VietHerb, khớp theo InChIKey đầy đủ tính bằng RDKit từ SMILES. Chỉ khi InChIKey đầy đủ không khớp mới khớp theo 14 ký tự đầu. Chỉ điền cho chất có nguồn VietHerb (cột `nguon_*` có chữ `vietherb`).
 
-* `top50_chat_dien_ly_25C.csv`: 18 trên 100 chỗ cấu tử có nguồn VietHerb, cả 18 có mã, tất cả khớp theo InChIKey đầy đủ.
-* `top50_hap_thu_CO2_40C.csv`: 24 trên 100 chỗ cấu tử có nguồn VietHerb, cả 24 có mã, tất cả khớp theo InChIKey đầy đủ.
-* `top50_NADES_chat_dien_ly_25C.csv`: 52 trên 100 chỗ cấu tử có nguồn VietHerb, cả 52 có mã, tất cả khớp theo InChIKey đầy đủ.
-* `top50_NADES_hap_thu_CO2_40C.csv`: 65 trên 100 chỗ cấu tử có nguồn VietHerb, cả 65 có mã, tất cả khớp theo InChIKey đầy đủ.
+* `top50_chat_dien_ly_25C.csv`: 2 trên 100 chỗ cấu tử có nguồn VietHerb, cả 2 có mã, tất cả khớp theo InChIKey đầy đủ.
+* `top50_hap_thu_CO2_40C.csv`: 6 trên 100 chỗ cấu tử có nguồn VietHerb, cả 6 có mã, tất cả khớp theo InChIKey đầy đủ.
+* `top50_NADES_chat_dien_ly_25C.csv`: 54 trên 100 chỗ cấu tử có nguồn VietHerb, cả 54 có mã, tất cả khớp theo InChIKey đầy đủ.
+* `top50_NADES_hap_thu_CO2_40C.csv`: 70 trên 100 chỗ cấu tử có nguồn VietHerb, cả 70 có mã, tất cả khớp theo InChIKey đầy đủ.
 
 ## Từ điển cột (data dictionary)
 
@@ -76,7 +78,14 @@ Cột `ma_vietherb_hba`, `ma_vietherb_hbd` lấy từ cột `vn_id` của kho c�
 | `so_loai_cay_vn_hbd` | như trên, cho chất cho (same, for the HBD) | loài |
 | `ma_vietherb_hba` | mã hợp chất trong cơ sở dữ liệu VIETHERB (`vn_id`) của chất nhận, nhiều mã nối bằng dấu gạch đứng, rỗng khi chất không đến từ VietHerb. Trích dẫn Nguyen-Vo và cộng sự 2019 (VIETHERB compound identifier) |  |
 | `ma_vietherb_hbd` | như trên, cho chất cho (same, for the HBD) |  |
-| `nguon_hba` | nguồn của chất nhận trong kho cấu tử: `du_lieu` (dữ liệu huấn luyện), `vietherb`, hoặc cả hai (origin of the component) |  |
+| `nguon_hba` | nguồn của chất nhận trong kho cấu tử: `du_lieu` (dữ liệu huấn luyện), `tang1_mo_rong` (DES đã công bố ngoài dữ liệu huấn luyện), `toan_cau` (COCONUT, ChEBI, LOTUS), `vietherb`, hoặc cả hai (origin of the component) |  |
+| `tang_hba` | tầng của chất nhận trong thư viện ba tầng (library tier of the HBA) | 1, 2 hoặc 3 |
+| `tang_hbd` | như trên, cho chất cho (same, for the HBD) | 1, 2 hoặc 3 |
+| `loai_tm` | loại nhiệt độ nóng chảy của cặp: `do` khi cả hai cấu tử có số thực nghiệm, `mot_du_doan`, `hai_du_doan` khi một hoặc hai cấu tử dùng số dự đoán (melting point type of the pair) |  |
+| `bien_te_K` | biên sai số của Tₑ dùng cho cặp, tính theo loại nhiệt độ nóng chảy (Tₑ error margin for the pair) | K |
+| `r2_thuc_dung_tm` | R² của mô hình Tₑ khi giữ riêng chất và dùng nhiệt độ nóng chảy dự đoán như cặp này, rỗng khi cả hai cấu tử có số thực nghiệm (Tₑ model R² with predicted melting points) |  |
+| `tm_du_doan_hba` | chất nhận dùng nhiệt độ nóng chảy dự đoán (HBA melting point is predicted) | đúng hoặc sai |
+| `tm_du_doan_hbd` | như trên, cho chất cho (same, for the HBD) | đúng hoặc sai |
 | `nguon_hbd` | như trên, cho chất cho (same, for the HBD) |  |
 | `nhanh_du_lieu_hba` | các tính chất có chất nhận trong dữ liệu huấn luyện: `te`, `visc`, `cond`, `co2` (properties whose training data contain the HBA) |  |
 | `nhanh_du_lieu_hbd` | như trên, cho chất cho (same, for the HBD) |  |

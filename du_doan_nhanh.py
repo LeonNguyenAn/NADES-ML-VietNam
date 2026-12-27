@@ -134,6 +134,10 @@ def _chuan_bi(tinh_chat: list, tep_eta_rf, thong_bao: list):
         DD.KHO_VH = PL.KHO_VH = NG.KHO_VH = f
         thong_bao.append("chưa có kho cấu tử VietHerb (ngoài phạm vi gói công khai): căn cứ nguồn gốc tự nhiên chỉ xét danh mục chất chuyển "
                          "hoá tự nhiên của đề tài, chất chỉ có trong VietHerb bị xếp là chưa soát GHS")
+    if not GM.f_tm_du_doan().exists():
+        GM._NGUON_TM = "thuc_nghiem"                    # v1.12 mặc định đọc thêm Tₘ dự đoán, gói công khai không kèm bảng đó
+        thong_bao.append("chưa có bảng nhiệt độ nóng chảy dự đoán của công cụ (ngoài phạm vi gói công khai): chỉ dùng nhiệt độ nóng chảy "
+                         "thực nghiệm, như bản 1.0.2")
     if not (GOC / BANG_TM_UNG_VIEN).exists():
         f = tam / "tm_ung_vien_rong.csv"
         f.write_text("inchikey,inchikey14,tm_k,hm_kj_mol,can_soat\n", encoding="utf-8")
